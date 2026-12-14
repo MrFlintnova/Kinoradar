@@ -412,6 +412,12 @@
     let isApplyingRemoteUpdate = false;
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'kinoradar-de-app';
 
+    // =========================================================================
+    // HIER DEINE EIGENE FIREBASE-CONFIG FÜR GITHUB PAGES EINFÜGEN:
+    // Ersetze null durch das firebaseConfig = { ... } Objekt aus deiner Firebase Console!
+    // =========================================================================
+    const CUSTOM_FIREBASE_CONFIG = null;
+
     // App-State
     let state = {
       releases: [],
@@ -430,11 +436,14 @@
     // Cloud-Sync (Firestore) initialisieren, falls Config vorhanden
     async function initCloudBackend() {
       try {
-        if (typeof __firebase_config === 'undefined') {
+        let firebaseConfig = CUSTOM_FIREBASE_CONFIG;
+        if (!firebaseConfig && typeof __firebase_config !== 'undefined') {
+          firebaseConfig = JSON.parse(__firebase_config);
+        }
+        if (!firebaseConfig) {
           updateCloudSyncUI('offline');
           return;
         }
-        const firebaseConfig = JSON.parse(__firebase_config);
         const app = initializeApp(firebaseConfig);
         db = getFirestore(app);
         auth = getAuth(app);
