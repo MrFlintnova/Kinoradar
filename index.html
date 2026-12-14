@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#090A0F" />
+  <meta name="theme-color" content="#0b0d12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="KinoRadar DE" />
-  <title>KinoRadar DE – Kinostarts &amp; Collector's Releases</title>
+  <title>KinoRadar DE – Kinostarts &amp; Steelbooks</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,15 +18,14 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
             obsidian: {
-              950: '#090A0F',
-              900: '#10121A',
-              850: '#161924',
-              800: '#1D2130',
-              700: '#2A3045',
+              950: '#0b0d12',
+              900: '#12151e',
+              850: '#181c28',
+              800: '#202636',
             },
           },
         },
@@ -34,15 +33,11 @@
     };
   </script>
   <style>
-    /* Verhindert unerwünschtes horizontales Scrollen und optimiert Touch-Interaktionen */
-    html, body {
-      background-color: #090A0F;
-      color: #F3F4F6;
+    body {
+      background-color: #0b0d12;
+      color: #f3f4f6;
       -webkit-tap-highlight-color: transparent;
-      overscroll-behavior-y: contain;
     }
-
-    /* Horizontale Filter-Leiste ohne hässliche Scrollbar */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -50,331 +45,233 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-
-    /* Sanfte Einblend-Animation für Bottom-Sheets & Karten */
-    @keyframes slideUp {
-      from {
-        transform: translateY(100%);
-        opacity: 0.6;
-      }
-      to {
-        transform: translateY(0);
-        opacity: 1;
-      }
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .animate-sheet {
-      animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .animate-card {
-      animation: fadeIn 0.2s ease-out forwards;
-    }
-
-    /* Subtiler Gold-Glow für Must-See Karten */
-    .must-see-glow {
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.38), 0 8px 24px -8px rgba(245, 158, 11, 0.18);
-    }
   </style>
 </head>
-<body class="min-h-screen bg-obsidian-950 text-gray-100 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
-
-  <!-- Haupt-Container: Mobile-first zentriert, auf Tablet/Desktop elegant verbreitert -->
-  <div id="app" class="max-w-2xl mx-auto min-h-screen flex flex-col pb-28">
-
-    <!-- Sticky Header -->
-    <header class="sticky top-0 z-30 bg-obsidian-950/90 backdrop-blur-xl border-b border-white/5 px-4 pt-4 pb-3 sm:px-6">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
-            <!-- Filmrolle / Radar Icon -->
-            <svg class="w-5 h-5 text-obsidian-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
-              <circle cx="12" cy="12" r="9" />
-              <circle cx="12" cy="12" r="2.5" fill="currentColor" />
-              <path stroke-linecap="round" d="M12 3v3M12 18v3M3 12h3M18 12h3" />
-            </svg>
+<body class="min-h-screen bg-obsidian-950 text-gray-100 font-sans antialiased selection:bg-amber-400 selection:text-obsidian-950 pb-28">
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-30 bg-obsidian-950/90 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-3xl mx-auto px-4 pt-3.5 pb-3 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-obsidian-950 font-black text-base shadow-lg shadow-amber-500/20 shrink-0">
+            🎬
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">KinoRadar <span class="text-amber-400">DE</span></h1>
-              <span id="activeCountBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-gray-300">0</span>
-            </div>
-            <p class="text-[11px] sm:text-xs text-gray-400">Deutsche Kinostarts &amp; Steelbooks</p>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">
+              KinoRadar <span class="text-amber-400">DE</span>
+            </h1>
+            <p class="text-[11px] text-gray-400 truncate">Deutsche Kinostarts &amp; Steelbooks</p>
           </div>
         </div>
 
-        <!-- Header Actions: Neue DE-Releases simulieren + Backup/Einstellungen -->
-        <div class="flex items-center gap-1.5 sm:gap-2">
-          <button
-            id="btnHeaderDismissed"
-            type="button"
-            title="Ausgeblendete Filme anzeigen & wiederherstellen"
-            class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 active:scale-95 border border-white/10 text-xs font-semibold text-gray-300 hover:text-white transition"
-          >
-            <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-            </svg>
-            <span class="hidden sm:inline">Ausgeblendet</span>
-            <span id="headerDismissedCount" class="px-1.5 py-0.2 rounded-md bg-white/10 text-[11px] text-gray-300">0</span>
-          </button>
-
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- DE-Starts abrufen -->
           <button
             id="btnSyncReleases"
             type="button"
-            title="Neue DE-Kinostarts laden & aussortieren"
-            class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 active:scale-95 border border-white/10 text-xs font-semibold text-amber-300 transition"
+            class="px-3 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-300 text-xs font-bold flex items-center gap-1.5 transition"
+            title="Weitere deutsche Kinostarts abrufen"
           >
-            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
+            <span>↻</span>
             <span class="hidden sm:inline">DE-Starts abrufen</span>
-            <span class="sm:hidden">Feed</span>
+            <span class="sm:hidden">DE-Starts</span>
           </button>
 
+          <!-- Ausgeblendete Filme -->
+          <button
+            id="btnOpenDismissed"
+            type="button"
+            class="relative px-2.5 py-2 rounded-xl bg-obsidian-850 hover:bg-white/10 border border-white/10 text-gray-300 text-xs font-semibold flex items-center gap-1 transition"
+            title="Ausgeblendete Filme ansehen"
+          >
+            <span>👁️‍🗨️</span>
+            <span class="hidden md:inline">Ausgeblendet</span>
+            <span
+              id="dismissedCountBadge"
+              class="hidden px-1.5 py-0.2 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30 text-[10px] font-bold"
+            >0</span>
+          </button>
+
+          <!-- Einstellungen / TMDB / Cloud-Sync -->
           <button
             id="btnOpenSettings"
             type="button"
-            aria-label="Backup & Verwaltung"
-            class="p-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 active:scale-95 border border-white/10 text-gray-300 hover:text-white transition"
+            class="p-2 rounded-xl bg-obsidian-850 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white text-sm transition"
+            title="Einstellungen, TMDB-Key & Cloud-Sync"
           >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
+            ⚙️
           </button>
         </div>
       </div>
 
-      <!-- Suchleiste -->
-      <div class="mt-3 relative">
-        <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="7" />
-          <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
-        </svg>
+      <!-- Suchfeld -->
+      <div class="relative">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs">🔍</span>
         <input
           id="searchInput"
           type="search"
-          placeholder="Film, Steelbook oder Notiz suchen…"
-          class="w-full bg-obsidian-850 border border-white/10 focus:border-amber-400/60 focus:outline-none rounded-xl pl-10 pr-9 py-2.5 text-sm text-white placeholder-gray-500 transition"
+          placeholder="Nach Film, Steelbook oder Notiz suchen…"
+          class="w-full bg-obsidian-900 border border-white/10 focus:border-amber-400/60 focus:outline-none rounded-xl pl-9 pr-4 py-2 text-xs sm:text-sm text-white placeholder-gray-500 transition"
         />
-        <button
-          id="btnClearSearch"
-          type="button"
-          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-white"
-          aria-label="Suche löschen"
-        >
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
       </div>
 
-      <!-- Daumenfreundliche Filter-Chips -->
-      <div class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Release-Filter">
-        <button data-filter="all" class="filter-chip active shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">
-          Alle (<span id="count-all">0</span>)
+      <!-- Filter-Leiste -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-filter="all" class="px-3.5 py-2 rounded-xl bg-amber-400 text-obsidian-950 font-bold text-xs shrink-0 transition">
+          Alle
         </button>
-        <button data-filter="must-see" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">
-          🔥 Must-See (<span id="count-must-see">0</span>)
+        <button type="button" data-filter="must-see" class="px-3.5 py-2 rounded-xl bg-obsidian-850 text-gray-300 border border-white/10 font-semibold text-xs shrink-0 transition">
+          🔥 Must-See
         </button>
-        <button data-filter="cinema" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">
-          🎬 Kino DE (<span id="count-cinema">0</span>)
+        <button type="button" data-filter="cinema" class="px-3.5 py-2 rounded-xl bg-obsidian-850 text-gray-300 border border-white/10 font-semibold text-xs shrink-0 transition">
+          🎬 Nur Kino DE
         </button>
-        <button data-filter="edition" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">
-          💿 Steelbook / Edition (<span id="count-edition">0</span>)
+        <button type="button" data-filter="edition" class="px-3.5 py-2 rounded-xl bg-obsidian-850 text-gray-300 border border-white/10 font-semibold text-xs shrink-0 transition">
+          💿 Steelbooks / Editions
         </button>
-        <button data-filter="watched" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">
-          ✓ Erledigt (<span id="count-watched">0</span>)
+        <button type="button" data-filter="watched" class="px-3.5 py-2 rounded-xl bg-obsidian-850 text-gray-300 border border-white/10 font-semibold text-xs shrink-0 transition">
+          ✓ Erledigt / Gekauft
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- Hauptbereich: Release-Timeline -->
-    <main id="releaseFeed" class="flex-1 px-4 sm:px-6 pt-3.5 space-y-4">
-      <!-- Wird dynamisch per JS befüllt -->
-    </main>
+  <!-- Hauptbereich: Kompakte 1-Spalten-Timeline nach Monaten -->
+  <main class="max-w-3xl mx-auto px-4 pt-4">
+    <div id="releaseTimeline" class="space-y-4"></div>
 
-    <!-- Diskrete Fußzeile für ausgeblendete Filme -->
-    <footer class="px-4 sm:px-6 pt-8 pb-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500 border-t border-white/5 mt-8">
-      <div class="flex items-center gap-2">
-        <span>Donnerstag = Standard-Kinostart in DE</span>
-      </div>
+    <!-- Leer-Zustand -->
+    <div id="emptyState" class="hidden text-center py-14 px-6 rounded-3xl bg-obsidian-900/60 border border-white/10 mt-4 space-y-3">
+      <div class="text-3xl">🍿</div>
+      <h2 class="text-sm font-bold text-white">Keine passenden Termine gefunden</h2>
+      <p class="text-xs text-gray-400 max-w-sm mx-auto leading-relaxed">
+        Trage unten rechts einen neuen Film oder ein Steelbook ein, passe deine Filter an oder lade oben weitere deutsche Kinostarts.
+      </p>
       <button
-        id="btnOpenDismissed"
         type="button"
-        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-white/10 text-gray-400 hover:text-gray-200 transition"
+        onclick="openNewEntryModal()"
+        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-obsidian-950 font-bold text-xs transition"
       >
-        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-        </svg>
-        <span>Ausgeblendete (<span id="dismissedCount">0</span>)</span>
+        <span>＋</span>
+        <span>Termin eintragen</span>
       </button>
-    </footer>
-  </div>
+    </div>
+  </main>
 
-  <!-- Floating Action Button (Daumen-optimiert unten rechts) -->
-  <div class="fixed bottom-5 right-4 sm:right-8 z-30">
-    <button
-      id="btnAddRelease"
-      type="button"
-      class="flex items-center gap-2 pl-4 pr-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 active:scale-95 text-obsidian-950 font-bold text-sm shadow-xl shadow-amber-500/25 transition"
-    >
-      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
-        <path stroke-linecap="round" d="M12 5v14M5 12h14" />
-      </svg>
-      <span>Termin eintragen</span>
-    </button>
-  </div>
+  <!-- Floating Action Button (Einhand-Bedienung unten rechts) -->
+  <button
+    type="button"
+    onclick="openNewEntryModal()"
+    class="fixed bottom-5 right-5 z-30 flex items-center gap-2 px-4 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-obsidian-950 font-extrabold text-xs sm:text-sm shadow-xl shadow-amber-500/25 active:scale-95 transition"
+  >
+    <span class="text-base leading-none">＋</span>
+    <span>Termin eintragen</span>
+  </button>
 
-  <!-- Toast / Snackbar für schnelles Rückgängigmachen nach dem Ausblenden -->
-  <div
-    id="toastContainer"
-    class="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-8 sm:w-96 z-40 pointer-events-none flex flex-col gap-2"
-  ></div>
-
-  <!-- MODAL / BOTTOM SHEET: Termin hinzufügen oder bearbeiten -->
-  <div id="entryModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
-    <div class="animate-sheet w-full sm:max-w-lg bg-obsidian-900 border-t sm:border border-white/10 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-4">
-        <h2 id="modalTitle" class="text-lg font-bold text-white">Neuen Termin eintragen</h2>
-        <button type="button" data-close-modal="entryModal" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+  <!-- Modal 1: Termin eintragen / bearbeiten -->
+  <div id="entryModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div data-close-modal="entryModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-obsidian-900 border border-white/15 p-5 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 id="entryModalTitle" class="text-base font-extrabold text-white">Neuen Termin eintragen</h2>
+        <button type="button" data-close-modal="entryModal" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white text-xs">
+          ✕
         </button>
       </div>
 
       <form id="entryForm" class="space-y-4">
-        <input type="hidden" id="entryId" />
+        <input type="hidden" id="entryEditId" />
+        <input type="hidden" id="entryTmdbId" />
 
-        <!-- Kategorie-Auswahl -->
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Release-Typ</label>
-          <div class="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              data-type-choice="cinema"
-              class="type-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition"
-            >
-              <span>🎬</span>
-              <span>Kinostart DE</span>
+        <!-- Kategorie -->
+        <div class="space-y-1.5">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-400">Kategorie</label>
+          <div class="flex gap-2">
+            <button type="button" data-entry-type="cinema" class="flex-1 py-2.5 px-3 rounded-xl border border-amber-400/50 bg-amber-400/15 text-amber-300 text-xs font-bold transition">
+              🎬 Kinostart (DE)
             </button>
-            <button
-              type="button"
-              data-type-choice="edition"
-              class="type-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition"
-            >
-              <span>💿</span>
-              <span>Steelbook / Edition</span>
+            <button type="button" data-entry-type="edition" class="flex-1 py-2.5 px-3 rounded-xl border border-white/10 bg-obsidian-850 text-gray-400 text-xs font-semibold transition">
+              💿 Steelbook / Edition
             </button>
           </div>
         </div>
 
-        <!-- Filmtitel -->
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label for="entryTitle" class="text-xs font-semibold uppercase tracking-wider text-gray-400">Titel *</label>
+        <!-- Titel + TMDB Schnellsuche -->
+        <div class="space-y-1.5">
+          <label for="entryTitle" class="block text-[11px] font-bold uppercase tracking-wider text-gray-400">Titel</label>
+          <div class="flex gap-2">
+            <input
+              id="entryTitle"
+              type="text"
+              required
+              placeholder="z. B. Ink oder Dune Steelbook…"
+              class="flex-1 bg-obsidian-850 border border-white/10 focus:border-amber-400 focus:outline-none rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500"
+            />
             <button
-              id="btnLookupTmdbTitle"
+              id="btnSearchTmdbTitle"
               type="button"
-              class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-[11px] font-semibold text-amber-300 transition"
+              class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-amber-400/20 text-amber-300 border border-white/10 text-xs font-bold shrink-0 transition"
+              title="Deutschen Kinostart auf TMDB suchen"
             >
-              <span>🔍</span>
-              <span>DE-Start suchen</span>
+              🔍 DE-Start
             </button>
           </div>
-          <input
-            id="entryTitle"
-            type="text"
-            required
-            placeholder="z. B. Ink, Dune: Part Three, 4K Steelbook…"
-            class="w-full bg-obsidian-850 border border-white/10 focus:border-amber-400 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500"
-          />
-          <!-- TMDB Suchergebnisse im Formular -->
-          <div id="tmdbSearchResults" class="hidden mt-2 space-y-1.5 max-h-44 overflow-y-auto rounded-xl bg-obsidian-950/90 border border-white/10 p-2"></div>
+          <div id="tmdbSearchResults" class="hidden rounded-xl bg-obsidian-850 border border-white/15 overflow-hidden divide-y divide-white/5"></div>
         </div>
 
-        <!-- Datum + Schnellwahl für kommende Donnerstage -->
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label for="entryDate" class="text-xs font-semibold uppercase tracking-wider text-gray-400">DE-Release-Datum *</label>
-            <span id="dateWeekdayHint" class="text-xs font-medium text-amber-400"></span>
-          </div>
+        <!-- Datum + Nächste Donnerstage -->
+        <div class="space-y-1.5">
+          <label for="entryDate" class="block text-[11px] font-bold uppercase tracking-wider text-gray-400">Release-Datum (DE)</label>
           <input
             id="entryDate"
             type="date"
             required
-            class="w-full bg-obsidian-850 border border-white/10 focus:border-amber-400 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white [color-scheme:dark]"
+            class="w-full bg-obsidian-850 border border-white/10 focus:border-amber-400 focus:outline-none rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white"
           />
-          <!-- Schnellauswahl: Nächste 4 Kino-Donnerstage -->
-          <div class="mt-2">
-            <span class="block text-[11px] text-gray-500 mb-1">Schnellwahl Kino-Donnerstage:</span>
-            <div id="thursdayQuickPicks" class="flex flex-wrap gap-1.5"></div>
+          <div class="pt-1">
+            <span class="block text-[10px] text-gray-400 mb-1.5">Schnellwahl Kino-Donnerstage:</span>
+            <div id="quickThursdayButtons" class="flex flex-wrap gap-1.5"></div>
           </div>
         </div>
 
         <!-- Hype-Level -->
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Hype-Level (Vorfreude)</label>
-          <div class="grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              data-hype-choice="must-see"
-              class="hype-btn py-2.5 px-2 rounded-xl border text-xs font-semibold text-center transition"
-            >
+        <div class="space-y-1.5">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-400">Hype-Level</label>
+          <div class="flex gap-2">
+            <button type="button" data-entry-hype="must-see" class="flex-1 py-2 px-2 rounded-xl border border-amber-400/50 bg-amber-400/15 text-amber-300 text-xs font-bold transition">
               🔥 Must-See
             </button>
-            <button
-              type="button"
-              data-hype-choice="interested"
-              class="hype-btn py-2.5 px-2 rounded-xl border text-xs font-semibold text-center transition"
-            >
+            <button type="button" data-entry-hype="interested" class="flex-1 py-2 px-2 rounded-xl border border-white/10 bg-obsidian-850 text-gray-400 text-xs font-semibold transition">
               👀 Interessant
             </button>
-            <button
-              type="button"
-              data-hype-choice="maybe"
-              class="hype-btn py-2.5 px-2 rounded-xl border text-xs font-semibold text-center transition"
-            >
+            <button type="button" data-entry-hype="maybe" class="flex-1 py-2 px-2 rounded-xl border border-white/10 bg-obsidian-850 text-gray-400 text-xs font-semibold transition">
               🤷 Mal schauen
             </button>
           </div>
         </div>
 
-        <!-- Persönliche Notiz -->
-        <div>
-          <label for="entryNote" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Eigene Notiz (optional)</label>
+        <!-- Notiz -->
+        <div class="space-y-1.5">
+          <label for="entryNote" class="block text-[11px] font-bold uppercase tracking-wider text-gray-400">Eigene Notiz (optional)</label>
           <input
             id="entryNote"
             type="text"
-            placeholder="z. B. IMAX Pflicht, OmU schauen, Mediabook Cover B…"
-            class="w-full bg-obsidian-850 border border-white/10 focus:border-amber-400 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500"
+            placeholder="z. B. Mit Lukas im IMAX schauen / Vorbestellt…"
+            class="w-full bg-obsidian-850 border border-white/10 focus:border-amber-400 focus:outline-none rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500"
           />
         </div>
 
-        <!-- Speichern / Löschen -->
-        <div class="pt-2 flex items-center gap-2">
+        <div class="flex items-center gap-2 pt-2">
           <button
             id="btnDeleteEntry"
             type="button"
-            class="hidden px-4 py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold transition"
+            class="hidden px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/30 text-xs font-bold transition"
           >
-            Endgültig löschen
+            Löschen
           </button>
           <button
             type="submit"
-            class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-obsidian-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition"
+            class="flex-1 py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-obsidian-950 font-extrabold text-xs sm:text-sm transition"
           >
             Speichern
           </button>
@@ -383,53 +280,32 @@
     </div>
   </div>
 
-  <!-- MODAL: Ausgeblendete Filme (Wiederherstellen falls versehentlich entfernt) -->
-  <div id="dismissedModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
-    <div class="animate-sheet w-full sm:max-w-lg bg-obsidian-900 border-t sm:border border-white/10 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between mb-3">
+  <!-- Modal 2: Ausgeblendete Filme -->
+  <div id="dismissedModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div data-close-modal="dismissedModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-obsidian-900 border border-white/15 p-5 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between shrink-0">
         <div>
-          <h2 class="text-lg font-bold text-white">Ausgeblendete Releases</h2>
-          <p class="text-xs text-gray-400">Hier landen Filme, die du mit „Kein Interesse“ aussortiert hast.</p>
+          <h2 class="text-base font-extrabold text-white">Ausgeblendete Termine</h2>
+          <p class="text-[11px] text-gray-400">Mit „Kein Interesse“ entfernte Releases wiederherstellen</p>
         </div>
-        <button type="button" data-close-modal="dismissedModal" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+        <button type="button" data-close-modal="dismissedModal" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white text-xs">
+          ✕
         </button>
       </div>
 
-      <div id="dismissedList" class="flex-1 overflow-y-auto space-y-2 pr-1 my-2">
-        <!-- Dynamisch -->
-      </div>
-
-      <div class="pt-3 border-t border-white/10 flex justify-between items-center">
-        <button
-          id="btnClearAllDismissed"
-          type="button"
-          class="text-xs text-rose-400 hover:text-rose-300 font-medium py-2"
-        >
-          Papierkorb endgültig leeren
-        </button>
-        <button
-          type="button"
-          data-close-modal="dismissedModal"
-          class="px-4 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-xs font-semibold text-white"
-        >
-          Schließen
-        </button>
-      </div>
+      <div id="dismissedListContainer" class="space-y-2 overflow-y-auto pr-1"></div>
     </div>
   </div>
 
-  <!-- MODAL: Backup, Sync & Demo-Daten -->
-  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
-    <div class="animate-sheet w-full sm:max-w-lg bg-obsidian-900 border-t sm:border border-white/10 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+  <!-- Modal 3: Einstellungen, TMDB API & Cloud-Sync -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div data-close-modal="settingsModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-obsidian-900 border border-white/15 p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold text-white">TMDB-Feed &amp; Backup</h2>
-        <button type="button" data-close-modal="settingsModal" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+        <h2 class="text-base font-extrabold text-white">Einstellungen &amp; Sync</h2>
+        <button type="button" data-close-modal="settingsModal" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white text-xs">
+          ✕
         </button>
       </div>
 
@@ -440,7 +316,7 @@
           <span id="tmdbStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-gray-400">Vorschau-Modus</span>
         </div>
         <p class="text-xs text-gray-400 leading-relaxed">
-          Hinterlege deinen kostenlosen <strong class="text-gray-200">TMDB API-Key (v3)</strong> oder <strong class="text-gray-200">Read Access Token</strong>, um echte deutsche Kinostarts (<code class="text-amber-300">region=DE</code>) automatisch zu laden und beim Eintragen nach deutschen Startterminen zu suchen.
+          Hinterlege deinen kostenlosen <strong class="text-gray-200">TMDB API-Key (v3)</strong> oder <strong class="text-gray-200">Read Access Token</strong>, um echte deutsche Kinostarts (<code class="text-amber-300">region=DE</code>) chronologisch zu laden und beim Eintragen nach deutschen Startterminen zu suchen.
         </p>
         <div class="flex gap-2">
           <input
@@ -459,207 +335,82 @@
         </div>
       </div>
 
-      <p class="text-xs text-gray-400 leading-relaxed">
-        Deine Einträge werden automatisch lokal auf diesem Gerät gespeichert. Um deine Liste zwischen <strong class="text-gray-200">Handy, Tablet und PC</strong> zu übertragen oder zu sichern, kannst du sie hier als JSON-Datei exportieren oder einfügen.
-      </p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <button
-          id="btnExportJson"
-          type="button"
-          class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-xs font-semibold text-white transition"
-        >
-          <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          <span>Backup herunterladen</span>
-        </button>
-
-        <label class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-xs font-semibold text-white cursor-pointer transition">
-          <svg class="w-4 h-4 text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-          </svg>
-          <span>Backup importieren</span>
-          <input id="inputImportJson" type="file" accept=".json,application/json" class="hidden" />
-        </label>
+      <!-- Automatische Geräte-Synchronisation (Handy <-> Tablet <-> PC) -->
+      <div class="p-3.5 rounded-2xl bg-obsidian-850 border border-white/10 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Cloud-Sync (Handy &amp; PC)</span>
+          <span id="cloudSyncBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-gray-400">Nur lokal</span>
+        </div>
+        <p class="text-xs text-gray-400 leading-relaxed">
+          Gib auf deinen Geräten denselben persönlichen <strong class="text-gray-200">Sync-Code</strong> ein (z. B. <code class="text-emerald-300">kino-deinname-27</code>), damit sich Filme, Notizen und Ausgeblendete automatisch synchronisieren.
+        </p>
+        <div class="flex gap-2">
+          <input
+            id="inputSyncRoomCode"
+            type="text"
+            placeholder="Persönlichen Sync-Code eingeben…"
+            class="flex-1 bg-obsidian-900 border border-white/10 focus:border-emerald-400 focus:outline-none rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500"
+          />
+          <button
+            id="btnSaveSyncCode"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-obsidian-950 font-bold text-xs shrink-0 transition"
+          >
+            Verbinden
+          </button>
+        </div>
       </div>
 
-      <div class="pt-3 border-t border-white/10 flex items-center justify-between">
-        <span class="text-xs text-gray-500">Beispieldaten neu laden?</span>
-        <button
-          id="btnResetDemo"
-          type="button"
-          class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-gray-300 transition"
-        >
-          Demo-Liste wiederherstellen
-        </button>
+      <!-- JSON Backup -->
+      <div class="p-3.5 rounded-2xl bg-obsidian-850 border border-white/10 space-y-2.5">
+        <span class="block text-xs font-bold uppercase tracking-wider text-gray-300">Manuelles Backup (JSON)</span>
+        <p class="text-xs text-gray-400 leading-relaxed">
+          Zusätzlich kannst du deine Liste hier jederzeit als JSON-Datei sichern oder wiederherstellen.
+        </p>
+        <div class="flex gap-2">
+          <button
+            id="btnExportJson"
+            type="button"
+            class="flex-1 py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition"
+          >
+            ↓ Exportieren
+          </button>
+          <label class="flex-1 py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold text-center cursor-pointer transition">
+            ↑ Importieren
+            <input id="inputImportJson" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
       </div>
     </div>
   </div>
 
-  <script>
+  <!-- Toast Benachrichtigung -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[90%] px-4 py-2.5 rounded-2xl bg-obsidian-800 border border-amber-400/40 text-white text-xs font-semibold shadow-2xl text-center">
+    <span id="toastText"></span>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import { getFirestore, doc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
     /**
      * KinoRadar DE – Eigenständiger Tracker für deutsche Kinostarts & Steelbooks/Collector's Editions
      * Fokus: Mobile-First Einhand-Bedienung, Donnerstags-Logik, Hype-Level statt Post-Watch-Rating,
-     * schnelles Ausblenden ("Kein Interesse") für maximale Übersicht.
+     * schnelles Ausblenden ("Kein Interesse") & automatischer Echtzeit-Sync zwischen Handy & PC.
      */
 
     const STORAGE_KEY = 'kinoradar_de_releases_v1';
     const TMDB_KEY_STORAGE = 'kinoradar_de_tmdb_key_v1';
+    const SYNC_CODE_STORAGE = 'kinoradar_de_sync_code_v1';
+    const UPDATED_AT_STORAGE = 'kinoradar_de_updated_at_v1';
 
-    // Hilfsfunktion: Datum relativ zu heute berechnen (YYYY-MM-DD)
-    function getRelativeDateStr(daysOffset) {
-      const d = new Date();
-      d.setHours(12, 0, 0, 0);
-      d.setDate(d.getDate() + daysOffset);
-      return toISODate(d);
-    }
-
-    // Hilfsfunktion: Nächsten Donnerstag (oder n-ten Donnerstag) finden
-    function getUpcomingThursday(weeksAhead = 0) {
-      const d = new Date();
-      d.setHours(12, 0, 0, 0);
-      const day = d.getDay(); // 0 = So, 4 = Do
-      let diff = (4 - day + 7) % 7;
-      if (diff === 0 && weeksAhead === 0) {
-        // Heute ist Donnerstag -> behalten
-      }
-      diff += weeksAhead * 7;
-      d.setDate(d.getDate() + diff);
-      return toISODate(d);
-    }
-
-    function toISODate(dateObj) {
-      const year = dateObj.getFullYear();
-      const month = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const day = String(dateObj.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
-    }
-
-    function parseLocalDate(isoStr) {
-      const [y, m, d] = isoStr.split('-').map(Number);
-      return new Date(y, m - 1, d, 12, 0, 0);
-    }
-
-    // Standard-Beispieldaten (inkl. Ink am 21.01. und realistischen Kino- & Steelbook-Terminen)
-    function createInitialDemoData() {
-      const currentYear = new Date().getFullYear();
-      // Falls wir im Dezember sind, liegt der 21. Jan im nächsten Jahr
-      const janYear = new Date().getMonth() >= 10 ? currentYear + 1 : currentYear;
-
-      return [
-        {
-          id: 'rel-1',
-          title: '28 Years Later: The Bone Temple',
-          type: 'cinema',
-          releaseDate: getUpcomingThursday(0),
-          hype: 'must-see',
-          note: 'Mit Lukas im großen Saal (OmU)',
-          status: 'active',
-          source: 'manual',
-        },
-        {
-          id: 'rel-2',
-          title: 'Generische RomCom im Büro',
-          type: 'cinema',
-          releaseDate: getUpcomingThursday(0),
-          hype: 'maybe',
-          note: '',
-          status: 'active',
-          source: 'feed',
-        },
-        {
-          id: 'rel-3',
-          title: 'Ink',
-          type: 'cinema',
-          releaseDate: `${janYear}-01-21`,
-          hype: 'must-see',
-          note: 'Mit Max & Sarah schauen – Kinoprogramm checken',
-          status: 'active',
-          source: 'manual',
-        },
-        {
-          id: 'rel-4',
-          title: 'Nosferatu – Limited 4K UHD Steelbook',
-          type: 'edition',
-          releaseDate: getUpcomingThursday(1),
-          hype: 'must-see',
-          note: '4K Steelbook Edition – rechtzeitig vorbestellen',
-          status: 'active',
-          source: 'manual',
-        },
-        {
-          id: 'rel-5',
-          title: 'Midnight Sneak & Sondervorstellung: Sci-Fi Preview',
-          type: 'cinema',
-          releaseDate: `${janYear}-02-11`,
-          hype: 'interested',
-          note: 'Mit Jonas (Sondertermin außerhalb vom Donnerstag)',
-          status: 'active',
-          source: 'manual',
-        },
-        {
-          id: 'rel-6',
-          title: 'Heat – Collector’s Edition Mediabook (4K)',
-          type: 'edition',
-          releaseDate: `${janYear}-02-18`,
-          hype: 'interested',
-          note: 'Limitiertes Mediabook mit Bonus-Disc',
-          status: 'active',
-          source: 'manual',
-        },
-      ];
-    }
-
-    // Pool für den "DE-Starts abrufen"-Button (simuliert frische DE-Kinostarts zum Aussortieren)
-    const SIMULATED_FEED_BATCHES = [
-      [
-        {
-          title: 'The Odyssey (Christopher Nolan)',
-          type: 'cinema',
-          releaseDate: getUpcomingThursday(2),
-          hype: 'must-see',
-          note: 'IMAX 70mm Pflichttermin!',
-        },
-        {
-          title: 'Noch ein austauschbarer Haifilm 4',
-          type: 'cinema',
-          releaseDate: getUpcomingThursday(2),
-          hype: 'maybe',
-          note: 'Kandidat für „Kein Interesse“',
-        },
-        {
-          title: 'Blade Runner 2049 – Mondo Steelbook Re-Release',
-          type: 'edition',
-          releaseDate: getUpcomingThursday(4),
-          hype: 'must-see',
-          note: 'Limitierte Auflage im Schuber',
-        },
-      ],
-      [
-        {
-          title: 'Project Hail Mary',
-          type: 'cinema',
-          releaseDate: getUpcomingThursday(3),
-          hype: 'must-see',
-          note: 'Sci-Fi Highlight – Trailer sah stark aus',
-        },
-        {
-          title: 'Teenie-Tanzfilm: Next Step',
-          type: 'cinema',
-          releaseDate: getUpcomingThursday(3),
-          hype: 'maybe',
-          note: 'Direkt ausblenden',
-        },
-        {
-          title: 'Drive – 15th Anniversary Collector’s Box',
-          type: 'edition',
-          releaseDate: getUpcomingThursday(5),
-          hype: 'interested',
-          note: 'Inkl. Soundtrack & Artcards',
-        },
-      ],
-    ];
+    let db = null;
+    let auth = null;
+    let cloudUser = null;
+    let unsubscribeSnapshot = null;
+    let isApplyingRemoteUpdate = false;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'kinoradar-de-app';
 
     // App-State
     let state = {
@@ -672,13 +423,139 @@
       collapsedMonths: {}, // { '2027-01': true }
       inlineNoteEditId: null, // ID des Balkens für direkte Schnell-Notiz
       tmdbKey: '',
+      syncCode: '',
       isSyncing: false,
     };
+
+    // Cloud-Sync (Firestore) initialisieren, falls Config vorhanden
+    async function initCloudBackend() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          updateCloudSyncUI('offline');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          cloudUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          cloudUser = cred.user;
+        }
+
+        if (state.syncCode) {
+          attachCloudListener();
+        } else {
+          updateCloudSyncUI('ready');
+        }
+      } catch (err) {
+        console.warn('Cloud-Backend nicht verfügbar, nutze lokalen Speicher:', err);
+        updateCloudSyncUI('offline');
+      }
+    }
+
+    function normalizeSyncCode(raw) {
+      return raw
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+    }
+
+    function updateCloudSyncUI(status = null) {
+      const badge = document.getElementById('cloudSyncBadge');
+      const input = document.getElementById('inputSyncRoomCode');
+      if (input && input.value !== state.syncCode) {
+        input.value = state.syncCode;
+      }
+      if (!badge) return;
+
+      if (status === 'connected' || (state.syncCode && db && cloudUser)) {
+        badge.textContent = 'Live synchronisiert';
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+      } else if (state.syncCode) {
+        badge.textContent = 'Code gespeichert';
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30';
+      } else {
+        badge.textContent = 'Nur lokal';
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-gray-400';
+      }
+    }
+
+    function attachCloudListener() {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+      if (!db || !cloudUser || !state.syncCode) {
+        updateCloudSyncUI();
+        return;
+      }
+
+      const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'kinoradar_vaults', state.syncCode);
+      updateCloudSyncUI('connected');
+
+      unsubscribeSnapshot = onSnapshot(
+        docRef,
+        (snap) => {
+          if (!snap.exists()) {
+            pushStateToCloud();
+            return;
+          }
+          const remote = snap.data();
+          const localUpdatedAt = Number(localStorage.getItem(UPDATED_AT_STORAGE) || '0');
+          const remoteUpdatedAt = Number(remote.updatedAt || '0');
+
+          if (Array.isArray(remote.releases) && remoteUpdatedAt > localUpdatedAt) {
+            isApplyingRemoteUpdate = true;
+            state.releases = remote.releases;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.releases));
+            localStorage.setItem(UPDATED_AT_STORAGE, String(remoteUpdatedAt));
+
+            if (remote.tmdbKey && !state.tmdbKey) {
+              state.tmdbKey = remote.tmdbKey;
+              localStorage.setItem(TMDB_KEY_STORAGE, state.tmdbKey);
+              updateTmdbStatusUI();
+            }
+            renderApp();
+            isApplyingRemoteUpdate = false;
+          }
+        },
+        (err) => {
+          console.error('Fehler beim Cloud-Sync:', err);
+          updateCloudSyncUI('offline');
+        }
+      );
+    }
+
+    async function pushStateToCloud(timestamp = Date.now()) {
+      if (!db || !cloudUser || !state.syncCode || isApplyingRemoteUpdate) return;
+      try {
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'kinoradar_vaults', state.syncCode);
+        await setDoc(
+          docRef,
+          {
+            releases: state.releases,
+            tmdbKey: state.tmdbKey || '',
+            updatedAt: timestamp,
+          },
+          { merge: true }
+        );
+      } catch (err) {
+        console.error('Fehler beim Hochladen in die Cloud:', err);
+      }
+    }
 
     // State laden & speichern
     function loadState() {
       try {
         state.tmdbKey = localStorage.getItem(TMDB_KEY_STORAGE) || '';
+        state.syncCode = localStorage.getItem(SYNC_CODE_STORAGE) || '';
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
@@ -694,922 +571,78 @@
       saveState();
     }
 
-    function saveTmdbKey(key) {
-      state.tmdbKey = key.trim();
-      try {
-        if (state.tmdbKey) {
-          localStorage.setItem(TMDB_KEY_STORAGE, state.tmdbKey);
-        } else {
-          localStorage.removeItem(TMDB_KEY_STORAGE);
-        }
-      } catch (err) {
-        console.error('Fehler beim Speichern des TMDB-Keys:', err);
-      }
-      updateTmdbStatusUI();
-    }
-
-    function updateTmdbStatusUI() {
-      const badge = document.getElementById('tmdbStatusBadge');
-      const input = document.getElementById('inputTmdbApiKey');
-      if (input && input.value !== state.tmdbKey) {
-        input.value = state.tmdbKey;
-      }
-      if (badge) {
-        if (state.tmdbKey) {
-          badge.textContent = 'Live aktiv (DE)';
-          badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
-        } else {
-          badge.textContent = 'Vorschau-Modus';
-          badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-gray-400';
-        }
-      }
-    }
-
-    // TMDB API Request Helper (unterstützt sowohl v3 API-Key als auch v4 Bearer Token)
-    async function tmdbFetch(path, params = {}) {
-      const token = state.tmdbKey.trim();
-      if (!token) throw new Error('Kein TMDB-Key konfiguriert');
-
-      const url = new URL(`https://api.themoviedb.org/3${path}`);
-      url.searchParams.set('language', 'de-DE');
-      Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, String(v)));
-
-      const headers = { Accept: 'application/json' };
-      // Lange JWTs sind Bearer-Tokens, kurze alphanumerische Strings sind v3 API-Keys
-      if (token.length > 40) {
-        headers.Authorization = `Bearer ${token}`;
-      } else {
-        url.searchParams.set('api_key', token);
-      }
-
-      const res = await fetch(url.toString(), { headers });
-      if (!res.ok) {
-        throw new Error(`TMDB Fehler (${res.status})`);
-      }
-      return res.json();
-    }
-
-    // Offizielles deutsches Kinostart-Datum für eine TMDB-Film-ID ermitteln
-    async function fetchGermanTheatricalDate(movieId, fallbackDate) {
-      try {
-        const data = await tmdbFetch(`/movie/${movieId}/release_dates`);
-        const deEntry = (data.results || []).find((r) => r.iso_3166_1 === 'DE');
-        if (deEntry && Array.isArray(deEntry.release_dates) && deEntry.release_dates.length > 0) {
-          // Priorität: 3 = Kino (Theatrical), 2 = Kino (Limitiert), 1 = Premiere
-          const theatrical =
-            deEntry.release_dates.find((d) => d.type === 3) ||
-            deEntry.release_dates.find((d) => d.type === 2) ||
-            deEntry.release_dates.find((d) => d.type === 1) ||
-            deEntry.release_dates[0];
-
-          if (theatrical && theatrical.release_date) {
-            return {
-              date: theatrical.release_date.slice(0, 10),
-              isExactDE: true,
-              note: theatrical.note || '',
-            };
-          }
-        }
-      } catch (err) {
-        console.warn('Konnte DE-Release-Date nicht nachladen:', err);
-      }
-      return {
-        date: fallbackDate || getUpcomingThursday(1),
-        isExactDE: false,
-        note: '',
-      };
-    }
-
     function saveState() {
+      const now = Date.now();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.releases));
+        localStorage.setItem(UPDATED_AT_STORAGE, String(now));
       } catch (err) {
         console.error('Fehler beim Speichern in localStorage:', err);
       }
+      pushStateToCloud(now);
     }
 
-    // Datums- & Donnerstags-Helfer
-    const WEEKDAYS_SHORT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
-    const WEEKDAYS_LONG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-    const MONTHS_SHORT = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
-    const MONTHS_LONG = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-
-    function formatGermanReleaseDate(isoStr) {
-      const d = parseLocalDate(isoStr);
-      const wd = WEEKDAYS_SHORT[d.getDay()];
-      const day = String(d.getDate()).padStart(2, '0');
-      const month = MONTHS_SHORT[d.getMonth()];
-      const year = d.getFullYear();
-      const currentYear = new Date().getFullYear();
-      return year !== currentYear ? `${wd}, ${day}. ${month} ${year}` : `${wd}, ${day}. ${month}`;
-    }
-
-    function getCountdownInfo(isoStr) {
-      const today = new Date();
-      today.setHours(12, 0, 0, 0);
-      const target = parseLocalDate(isoStr);
-      const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
-
-      if (diffDays === 0) {
-        return { label: 'Heute Release!', tone: 'emerald' };
-      }
-      if (diffDays === 1) {
-        return { label: 'Morgen', tone: 'amber' };
-      }
-      if (diffDays > 1 && diffDays <= 7) {
-        return { label: `In ${diffDays} Tagen`, tone: 'amber' };
-      }
-      if (diffDays > 7) {
-        const weeks = Math.round(diffDays / 7);
-        return {
-          label: diffDays <= 21 ? `In ${diffDays} Tagen` : `In ca. ${weeks} Wo.`,
-          tone: 'neutral',
-        };
-      }
-      if (diffDays >= -14) {
-        return { label: 'Läuft aktuell / Neu', tone: 'emerald' };
-      }
-      return { label: `Vor ${Math.abs(diffDays)} Tagen`, tone: 'muted' };
-    }
-
-    function getMonthGroupKey(isoStr) {
-      const d = parseLocalDate(isoStr);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    }
-
-    function formatMonthHeader(isoStr) {
-      const d = parseLocalDate(isoStr);
-      return `${MONTHS_LONG[d.getMonth()]} ${d.getFullYear()}`;
-    }
-
-    // Hype-Konfiguration
-    const HYPE_CONFIG = {
-      'must-see': {
-        label: '🔥 Must-See',
-        next: 'interested',
-        badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-400/40',
-      },
-      interested: {
-        label: '👀 Interessant',
-        next: 'maybe',
-        badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-400/30',
-      },
-      maybe: {
-        label: '🤷 Mal schauen',
-        next: 'must-see',
-        badgeClass: 'bg-white/5 text-gray-400 border-white/10',
-      },
-    };
-
-    // UI Rendering
-    function renderApp() {
-      updateFilterCounts();
-      renderFeed();
-    }
-
-    function updateFilterCounts() {
-      const active = state.releases.filter((r) => r.status === 'active');
-      const watched = state.releases.filter((r) => r.status === 'watched');
-      const dismissed = state.releases.filter((r) => r.status === 'dismissed');
-
-      document.getElementById('activeCountBadge').textContent = active.length;
-      document.getElementById('count-all').textContent = active.length;
-      document.getElementById('count-must-see').textContent = active.filter((r) => r.hype === 'must-see').length;
-      document.getElementById('count-cinema').textContent = active.filter((r) => r.type === 'cinema').length;
-      document.getElementById('count-edition').textContent = active.filter((r) => r.type === 'edition').length;
-      document.getElementById('count-watched').textContent = watched.length;
-      document.getElementById('dismissedCount').textContent = dismissed.length;
-      const headerDismissedEl = document.getElementById('headerDismissedCount');
-      if (headerDismissedEl) headerDismissedEl.textContent = dismissed.length;
-
-      // Aktive Filter-Chip-Optik aktualisieren
-      document.querySelectorAll('.filter-chip').forEach((btn) => {
-        const isSelected = btn.dataset.filter === state.filter;
-        btn.className = isSelected
-          ? 'filter-chip active shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-400 text-obsidian-950 shadow-sm transition'
-          : 'filter-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 text-gray-300 border border-white/10 transition';
-      });
-    }
-
-    function getFilteredReleases() {
-      const q = state.searchQuery.trim().toLowerCase();
-
-      return state.releases
-        .filter((item) => {
-          if (state.filter === 'watched') {
-            if (item.status !== 'watched') return false;
-          } else {
-            if (item.status !== 'active') return false;
-            if (state.filter === 'must-see' && item.hype !== 'must-see') return false;
-            if (state.filter === 'cinema' && item.type !== 'cinema') return false;
-            if (state.filter === 'edition' && item.type !== 'edition') return false;
-          }
-
-          if (q) {
-            const hay = `${item.title} ${item.note || ''} ${formatGermanReleaseDate(item.releaseDate)}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        })
-        .sort((a, b) => a.releaseDate.localeCompare(b.releaseDate));
-    }
-
-    function renderFeed() {
-      const feedEl = document.getElementById('releaseFeed');
-      const items = getFilteredReleases();
-
-      if (items.length === 0) {
-        feedEl.innerHTML = `
-          <div class="text-center py-14 px-6 rounded-3xl bg-obsidian-900/70 border border-white/5">
-            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-white/5 flex items-center justify-center text-2xl">
-              🎬
-            </div>
-            <h3 class="text-base font-bold text-white mb-1">Keine Releases in dieser Ansicht</h3>
-            <p class="text-xs text-gray-400 max-w-xs mx-auto mb-5 leading-relaxed">
-              ${
-                state.searchQuery
-                  ? 'Kein Treffer für deine Suche. Probier einen anderen Begriff oder trag den Film direkt neu ein.'
-                  : 'Alles aufgeräumt! Trag deinen nächsten Kinostart oder ein Steelbook über den Button unten rechts ein.'
-              }
-            </p>
-            <button
-              type="button"
-              onclick="openNewEntryModal()"
-              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-300 text-xs font-semibold transition"
-            >
-              + Jetzt Termin hinzufügen
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      // Nach Monat gruppieren für klare Übersicht
-      const groups = [];
-      let currentKey = null;
-      let currentGroup = null;
-
-      items.forEach((item) => {
-        const key = getMonthGroupKey(item.releaseDate);
-        if (key !== currentKey) {
-          currentKey = key;
-          currentGroup = {
-            key,
-            monthLabel: formatMonthHeader(item.releaseDate),
-            items: [],
-          };
-          groups.push(currentGroup);
-        }
-        currentGroup.items.push(item);
-      });
-
-      const anyExpanded = groups.some((g) => !state.collapsedMonths[g.key]);
-      const anyCollapsed = groups.some((g) => !!state.collapsedMonths[g.key]);
-
-      const controlsHtml =
-        groups.length > 1
-          ? `
-          <div class="flex items-center justify-between gap-2 pb-0.5">
-            <span class="text-[11px] text-gray-500 font-medium">${groups.length} Monate • ${items.length} ${items.length === 1 ? 'Eintrag' : 'Einträge'}</span>
-            <div class="flex items-center gap-1.5">
-              ${
-                anyCollapsed
-                  ? `<button type="button" onclick="setAllMonthsCollapsed(false)" class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 border border-white/10 text-[11px] font-semibold text-gray-300 transition">Alle aufklappen</button>`
-                  : ''
-              }
-              ${
-                anyExpanded
-                  ? `<button type="button" onclick="setAllMonthsCollapsed(true)" class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 border border-white/10 text-[11px] font-semibold text-gray-300 transition">Alle zuklappen</button>`
-                  : ''
-              }
-            </div>
-          </div>
-        `
-          : '';
-
-      feedEl.innerHTML =
-        controlsHtml +
-        groups
-          .map((group) => {
-            // Bei aktiver Suche automatisch aufgeklappt lassen, damit Treffer sofort sichtbar sind
-            const isCollapsed = !state.searchQuery.trim() && !!state.collapsedMonths[group.key];
-            return `
-            <section class="space-y-2">
-              <button
-                type="button"
-                onclick="toggleMonthCollapse('${group.key}')"
-                aria-expanded="${!isCollapsed}"
-                class="w-full flex items-center justify-between gap-3 py-2 px-3 rounded-xl bg-obsidian-900/90 hover:bg-obsidian-850 border border-white/5 transition text-left group"
-              >
-                <div class="flex items-center gap-2 min-w-0">
-                  <svg class="w-4 h-4 text-amber-400 shrink-0 transition-transform duration-200 ${isCollapsed ? '-rotate-90' : 'rotate-0'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
-                  <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-400/95 truncate">
-                    ${escapeHtml(group.monthLabel)}
-                  </h2>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] font-semibold text-gray-300">
-                    ${group.items.length} ${group.items.length === 1 ? 'Eintrag' : 'Einträge'}
-                  </span>
-                </div>
-              </button>
-
-              ${
-                isCollapsed
-                  ? ''
-                  : `<div class="flex flex-col gap-2">
-                      ${group.items.map((item) => renderReleaseCard(item)).join('')}
-                    </div>`
-              }
-            </section>
-          `;
-          })
-          .join('');
-    }
-
-    function renderReleaseCard(item) {
-      const dateObj = parseLocalDate(item.releaseDate);
-      const isThursday = dateObj.getDay() === 4;
-      const formattedDate = formatGermanReleaseDate(item.releaseDate);
-      const hypeMeta = HYPE_CONFIG[item.hype] || HYPE_CONFIG.interested;
-      const isMustSee = item.hype === 'must-see' && item.status === 'active';
-      const isEdition = item.type === 'edition';
-      const isInlineEditingNote = state.inlineNoteEditId === item.id;
-      const checkActionTitle = isEdition
-        ? 'Als bestellt / gekauft abhaken'
-        : 'Als gesehen / erledigt abhaken';
-
-      return `
-        <article
-          class="animate-card relative rounded-xl bg-obsidian-900 border ${
-            isMustSee ? 'border-amber-400/40 must-see-glow' : 'border-white/10 hover:border-white/20'
-          } px-3.5 py-2.5 flex flex-col gap-2 transition"
-        >
-          <!-- Kompakte Hauptzeile: Datum/Badges + Titel + Schnellaktionen -->
-          <div class="flex items-start justify-between gap-2.5">
-            <div class="min-w-0 flex-1">
-              <!-- Meta-Zeile: Datum & Typ-Pill -->
-              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span class="font-bold text-gray-200">${escapeHtml(formattedDate)}</span>
-                ${
-                  !isThursday
-                    ? `<span class="px-1.5 py-0.2 rounded bg-orange-500/15 border border-orange-400/30 text-orange-300 text-[10px] font-semibold">${WEEKDAYS_SHORT[dateObj.getDay()]}</span>`
-                    : ''
-                }
-                <span class="text-gray-600">•</span>
-                ${
-                  isEdition
-                    ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-violet-500/15 border border-violet-400/30 text-violet-300 font-semibold">
-                        💿 Steelbook
-                      </span>`
-                    : `<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-amber-500/10 border border-amber-400/20 text-amber-200 font-semibold">
-                        🎬 Kino DE
-                      </span>`
-                }
-              </div>
-
-              <!-- Filmtitel -->
-              <h3
-                onclick="openEditEntryModal('${item.id}')"
-                class="mt-1 text-sm sm:text-base font-bold text-white leading-snug cursor-pointer hover:text-amber-300 transition truncate"
-                title="${escapeHtml(item.title)}"
-              >
-                ${escapeHtml(item.title)}
-              </h3>
-            </div>
-
-            <!-- Rechte Aktions-Buttons im Balken: Hype + Notiz + Erledigt + Ausblenden -->
-            <div class="flex items-center gap-1 shrink-0 pt-0.5">
-              <button
-                type="button"
-                onclick="cycleHype('${item.id}')"
-                title="Hype-Level wechseln"
-                class="px-2 py-1 rounded-lg border text-[11px] font-semibold active:scale-95 transition ${hypeMeta.badgeClass}"
-              >
-                ${hypeMeta.label}
-              </button>
-
-              <button
-                type="button"
-                onclick="toggleInlineNote('${item.id}')"
-                title="${item.note ? 'Notiz bearbeiten' : 'Notiz hinzufügen (z. B. mit wem schauen)'}"
-                aria-label="Notiz bearbeiten"
-                class="p-1.5 rounded-lg border text-xs transition ${
-                  item.note
-                    ? 'bg-sky-500/15 border-sky-400/30 text-sky-300 hover:bg-sky-500/25'
-                    : 'bg-white/5 border-white/10 text-gray-400 hover:text-white hover:bg-white/10'
-                }"
-              >
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                </svg>
-              </button>
-
-              ${
-                item.status === 'active'
-                  ? `<button
-                      type="button"
-                      onclick="toggleWatched('${item.id}')"
-                      title="${checkActionTitle}"
-                      aria-label="${checkActionTitle}"
-                      class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 active:scale-95 transition"
-                    >
-                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                      ${isEdition ? '<span class="hidden sm:inline">Gekauft</span>' : ''}
-                    </button>`
-                  : `<button
-                      type="button"
-                      onclick="toggleWatched('${item.id}')"
-                      title="Zurück auf Radar"
-                      class="px-2 py-1 rounded-lg text-[11px] font-semibold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 active:scale-95 transition"
-                    >
-                      ↩
-                    </button>`
-              }
-
-              <button
-                type="button"
-                onclick="dismissRelease('${item.id}')"
-                title="Kein Interesse – ausblenden"
-                aria-label="Kein Interesse – Film ausblenden"
-                class="p-1.5 rounded-lg text-gray-500 hover:text-rose-300 hover:bg-rose-500/15 active:scale-90 transition"
-              >
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Inline-Notiz-Editor oder kompakte Notiz-Zeile -->
-          ${
-            isInlineEditingNote
-              ? `<form onsubmit="saveInlineNote(event, '${item.id}')" class="flex items-center gap-1.5 pt-1">
-                  <input
-                    id="inline-note-input-${item.id}"
-                    type="text"
-                    value="${escapeHtml(item.note || '')}"
-                    placeholder="z. B. Mit Max im IMAX schauen…"
-                    class="flex-1 bg-obsidian-850 border border-amber-400/50 focus:outline-none rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-500"
-                  />
-                  <button
-                    type="submit"
-                    class="px-2.5 py-1.5 rounded-lg bg-amber-400 text-obsidian-950 font-bold text-xs shrink-0"
-                  >
-                    OK
-                  </button>
-                  <button
-                    type="button"
-                    onclick="toggleInlineNote(null)"
-                    class="px-2 py-1.5 rounded-lg bg-white/5 text-gray-400 hover:text-white text-xs shrink-0"
-                  >
-                    ✕
-                  </button>
-                </form>`
-              : item.note
-              ? `<button
-                  type="button"
-                  onclick="toggleInlineNote('${item.id}')"
-                  title="Tippen zum schnellen Bearbeiten der Notiz"
-                  class="w-full text-left flex items-center gap-1.5 text-xs text-sky-200/90 bg-sky-500/10 hover:bg-sky-500/15 border border-sky-400/20 rounded-lg px-2.5 py-1 transition"
-                >
-                  <span class="shrink-0">📝</span>
-                  <span class="truncate">${escapeHtml(item.note)}</span>
-                </button>`
-              : ''
-          }
-        </article>
-      `;
-    }
-
-    // Monate ein- & ausklappen
-    function toggleMonthCollapse(monthKey) {
-      state.collapsedMonths[monthKey] = !state.collapsedMonths[monthKey];
-      renderFeed();
-    }
-
-    function setAllMonthsCollapsed(collapsed) {
-      const items = getFilteredReleases();
-      items.forEach((item) => {
-        const key = getMonthGroupKey(item.releaseDate);
-        state.collapsedMonths[key] = collapsed;
-      });
-      renderFeed();
-    }
-
-    // Direkte Schnell-Notiz direkt am Film-Balken
-    function toggleInlineNote(id) {
-      state.inlineNoteEditId = state.inlineNoteEditId === id ? null : id;
-      renderFeed();
-      if (state.inlineNoteEditId) {
-        setTimeout(() => {
-          const input = document.getElementById(`inline-note-input-${state.inlineNoteEditId}`);
-          if (input) {
-            input.focus();
-            input.setSelectionRange(input.value.length, input.value.length);
-          }
-        }, 30);
-      }
-    }
-
-    function saveInlineNote(event, id) {
-      event.preventDefault();
-      const item = state.releases.find((r) => r.id === id);
-      const input = document.getElementById(`inline-note-input-${id}`);
-      if (!item || !input) return;
-
-      item.note = input.value.trim();
-      state.inlineNoteEditId = null;
-      saveState();
-      renderApp();
-      showToast(item.note ? `Notiz für „${item.title}“ gespeichert.` : `Notiz entfernt.`);
-    }
-
-    // Interaktionen auf Karten
-    function cycleHype(id) {
-      const item = state.releases.find((r) => r.id === id);
-      if (!item) return;
-      const next = (HYPE_CONFIG[item.hype] || HYPE_CONFIG.interested).next;
-      item.hype = next;
-      saveState();
-      renderApp();
-    }
-
-    function toggleWatched(id) {
-      const item = state.releases.find((r) => r.id === id);
-      if (!item) return;
-      item.status = item.status === 'watched' ? 'active' : 'watched';
-      saveState();
-      renderApp();
-      const doneText =
-        item.type === 'edition'
-          ? `„${item.title}“ als bestellt / gekauft abgehakt.`
-          : `„${item.title}“ als gesehen abgehakt (bereit für Letterboxd).`;
-      showToast(
-        item.status === 'watched'
-          ? doneText
-          : `„${item.title}“ ist wieder auf deinem Radar.`
-      );
-    }
-
-    function dismissRelease(id) {
-      const item = state.releases.find((r) => r.id === id);
-      if (!item) return;
-      item.status = 'dismissed';
-      saveState();
-      renderApp();
-
-      showToast(`„${item.title}“ ausgeblendet.`, () => {
-        item.status = 'active';
-        saveState();
-        renderApp();
-      });
-    }
-
-    function restoreRelease(id) {
-      const item = state.releases.find((r) => r.id === id);
-      if (!item) return;
-      item.status = 'active';
-      saveState();
-      renderApp();
-      renderDismissedModalList();
-      showToast(`„${item.title}“ wiederhergestellt.`);
-    }
-
-    // Toast-System mit optionalem "Rückgängig"-Button
-    function showToast(message, undoCallback = null) {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className =
-        'pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-obsidian-800 border border-white/15 shadow-2xl text-xs text-gray-100 animate-card';
-
-      const textSpan = document.createElement('span');
-      textSpan.className = 'truncate font-medium';
-      textSpan.textContent = message;
-      toast.appendChild(textSpan);
-
-      if (undoCallback) {
-        const undoBtn = document.createElement('button');
-        undoBtn.type = 'button';
-        undoBtn.className = 'shrink-0 font-bold text-amber-400 hover:text-amber-300 px-2 py-1 rounded-lg bg-amber-400/10';
-        undoBtn.textContent = 'Rückgängig';
-        undoBtn.onclick = () => {
-          undoCallback();
-          toast.remove();
-        };
-        toast.appendChild(undoBtn);
-      }
-
-      container.appendChild(toast);
-      setTimeout(() => {
-        if (toast.parentNode) {
-          toast.remove();
-        }
-      }, 4200);
-    }
-
-    // Modal-Steuerung
-    function openModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-
-    // Formular: Hinzufügen & Bearbeiten
-    function renderThursdayQuickPicks() {
-      const container = document.getElementById('thursdayQuickPicks');
-      const labels = ['Nächster Do', '+1 Wo. Do', '+2 Wo. Do', '+3 Wo. Do'];
-      container.innerHTML = labels
-        .map((label, idx) => {
-          const iso = getUpcomingThursday(idx);
-          const d = parseLocalDate(iso);
-          const shortStr = `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.`;
-          return `
-            <button
-              type="button"
-              onclick="selectQuickDate('${iso}')"
-              class="px-2.5 py-1.5 rounded-lg bg-obsidian-800 hover:bg-amber-400/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-medium text-gray-300 hover:text-amber-200 transition"
-            >
-              ${label} (${shortStr})
-            </button>
-          `;
-        })
-        .join('');
-    }
-
-    function selectQuickDate(iso) {
-      const input = document.getElementById('entryDate');
-      input.value = iso;
-      updateDateWeekdayHint();
-    }
-
-    function updateDateWeekdayHint() {
-      const val = document.getElementById('entryDate').value;
-      const hint = document.getElementById('dateWeekdayHint');
-      if (!val) {
-        hint.textContent = '';
-        return;
-      }
-      const d = parseLocalDate(val);
-      const dayName = WEEKDAYS_LONG[d.getDay()];
-      if (d.getDay() === 4) {
-        hint.textContent = `✓ ${dayName} (Klassischer Kinostart)`;
-        hint.className = 'text-xs font-medium text-emerald-400';
-      } else {
-        hint.textContent = `ℹ ${dayName} (Abweichend vom Donnerstag)`;
-        hint.className = 'text-xs font-medium text-amber-400';
-      }
-    }
-
-    function setFormType(type) {
-      state.formType = type;
-      document.querySelectorAll('.type-btn').forEach((btn) => {
-        const active = btn.dataset.typeChoice === type;
-        if (active && type === 'cinema') {
-          btn.className =
-            'type-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-amber-400 bg-amber-400/15 text-amber-200 text-xs sm:text-sm font-bold transition';
-        } else if (active && type === 'edition') {
-          btn.className =
-            'type-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-violet-400 bg-violet-500/20 text-violet-200 text-xs sm:text-sm font-bold transition';
-        } else {
-          btn.className =
-            'type-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-white/10 bg-obsidian-850 text-gray-400 text-xs sm:text-sm font-semibold transition';
-        }
-      });
-    }
-
-    function setFormHype(hype) {
-      state.formHype = hype;
-      document.querySelectorAll('.hype-btn').forEach((btn) => {
-        const active = btn.dataset.hypeChoice === hype;
-        btn.className = active
-          ? 'hype-btn py-2.5 px-2 rounded-xl border border-amber-400 bg-amber-400/15 text-amber-200 text-xs font-bold text-center transition'
-          : 'hype-btn py-2.5 px-2 rounded-xl border border-white/10 bg-obsidian-850 text-gray-400 text-xs font-semibold text-center transition';
-      });
-    }
-
-    function openNewEntryModal() {
-      document.getElementById('modalTitle').textContent = 'Neuen Termin eintragen';
-      document.getElementById('entryId').value = '';
-      document.getElementById('entryTitle').value = '';
-      document.getElementById('entryDate').value = getUpcomingThursday(0);
-      document.getElementById('entryNote').value = '';
-      document.getElementById('btnDeleteEntry').classList.add('hidden');
-      const resultsBox = document.getElementById('tmdbSearchResults');
-      if (resultsBox) {
-        resultsBox.classList.add('hidden');
-        resultsBox.innerHTML = '';
-      }
-
-      setFormType('cinema');
-      setFormHype('must-see');
-      renderThursdayQuickPicks();
-      updateDateWeekdayHint();
-      openModal('entryModal');
-      setTimeout(() => document.getElementById('entryTitle').focus(), 100);
-    }
-
-    function openEditEntryModal(id) {
-      const item = state.releases.find((r) => r.id === id);
-      if (!item) return;
-
-      document.getElementById('modalTitle').textContent = 'Termin bearbeiten';
-      document.getElementById('entryId').value = item.id;
-      document.getElementById('entryTitle').value = item.title;
-      document.getElementById('entryDate').value = item.releaseDate;
-      document.getElementById('entryNote').value = item.note || '';
-      document.getElementById('btnDeleteEntry').classList.remove('hidden');
-      const resultsBox = document.getElementById('tmdbSearchResults');
-      if (resultsBox) {
-        resultsBox.classList.add('hidden');
-        resultsBox.innerHTML = '';
-      }
-
-      setFormType(item.type);
-      setFormHype(item.hype);
-      renderThursdayQuickPicks();
-      updateDateWeekdayHint();
-      openModal('entryModal');
-    }
-
-    // TMDB Titelsuche direkt im Formular ("DE-Start suchen")
-    async function searchTmdbForForm() {
-      const query = document.getElementById('entryTitle').value.trim();
-      const resultsBox = document.getElementById('tmdbSearchResults');
-
-      if (!state.tmdbKey) {
-        showToast('Hinterlege kurz deinen TMDB-Key oben rechts im Zahnrad-Menü.');
-        openModal('settingsModal');
-        return;
-      }
-
-      if (!query) {
-        showToast('Gib zuerst einen Filmtitel ein.');
-        document.getElementById('entryTitle').focus();
-        return;
-      }
-
-      resultsBox.classList.remove('hidden');
-      resultsBox.innerHTML = `<div class="text-xs text-gray-400 py-2 px-2">Suche „${escapeHtml(query)}“ in deutschen Kinostarts…</div>`;
-
-      try {
-        const searchRes = await tmdbFetch('/search/movie', {
-          query,
-          region: 'DE',
-          include_adult: 'false',
-        });
-        const topResults = (searchRes.results || []).slice(0, 5);
-
-        if (topResults.length === 0) {
-          resultsBox.innerHTML = `<div class="text-xs text-gray-400 py-2 px-2">Keine Treffer gefunden. Du kannst den Termin einfach manuell speichern.</div>`;
-          return;
-        }
-
-        const enriched = await Promise.all(
-          topResults.map(async (m) => {
-            const deInfo = await fetchGermanTheatricalDate(m.id, m.release_date);
-            return {
-              tmdbId: m.id,
-              title: m.title || m.original_title,
-              originalTitle: m.original_title,
-              date: deInfo.date,
-              isExactDE: deInfo.isExactDE,
-              note: deInfo.note,
-            };
-          })
-        );
-
-        resultsBox.innerHTML = enriched
-          .map(
-            (r) => `
-            <button
-              type="button"
-              onclick="applyTmdbSearchSelection('${escapeHtml(r.title)}', '${r.date}', '${escapeHtml(r.note)}')"
-              class="w-full text-left p-2 rounded-lg bg-obsidian-900 hover:bg-obsidian-800 border border-white/5 flex items-center justify-between gap-2 transition"
-            >
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-white truncate">${escapeHtml(r.title)}</div>
-                <div class="text-[11px] text-gray-400 truncate">
-                  ${formatGermanReleaseDate(r.date)} ${r.isExactDE ? '• DE-Kinostart' : '• Int. Termin'}
-                </div>
-              </div>
-              <span class="shrink-0 px-2 py-1 rounded-md bg-amber-400/15 text-amber-300 text-[11px] font-semibold">Übernehmen</span>
-            </button>
-          `
-          )
-          .join('');
-      } catch (err) {
-        resultsBox.innerHTML = `<div class="text-xs text-rose-300 py-2 px-2">Fehler bei TMDB-Abfrage. Prüfe deinen API-Key in den Einstellungen.</div>`;
-      }
-    }
-
-    function applyTmdbSearchSelection(title, date, note) {
-      document.getElementById('entryTitle').value = title;
-      if (date) {
-        document.getElementById('entryDate').value = date;
-        updateDateWeekdayHint();
-      }
-      const noteInput = document.getElementById('entryNote');
-      if (note && !noteInput.value.trim()) {
-        noteInput.value = note;
-      }
-      setFormType('cinema');
-      const resultsBox = document.getElementById('tmdbSearchResults');
-      resultsBox.classList.add('hidden');
-      resultsBox.innerHTML = '';
-      showToast(`DE-Termin für „${title}“ übernommen.`);
-    }
-
-    // Ausgeblendete Liste rendern
-    function renderDismissedModalList() {
-      const listEl = document.getElementById('dismissedList');
-      if (!listEl) return;
-
-      const dismissedItems = state.releases
-        .filter((r) => r.status === 'dismissed')
-        .sort((a, b) => a.releaseDate.localeCompare(b.releaseDate));
-
-      if (dismissedItems.length === 0) {
-        listEl.innerHTML = `
-          <div class="text-center py-8 px-4 rounded-2xl bg-obsidian-850/60 border border-white/5">
-            <p class="text-xs text-gray-400">Aktuell sind keine Filme ausgeblendet.</p>
-          </div>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = dismissedItems
-        .map(
-          (item) => `
-          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-obsidian-850 border border-white/5">
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-gray-200 truncate">${escapeHtml(item.title)}</div>
-              <div class="text-[11px] text-gray-400">
-                ${formatGermanReleaseDate(item.releaseDate)} • ${item.type === 'edition' ? '💿 Steelbook' : '🎬 Kino DE'}
-              </div>
-            </div>
-            <button
-              type="button"
-              onclick="restoreRelease('${item.id}')"
-              class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-300 text-xs font-semibold transition"
-            >
-              Zurückholen
-            </button>
-          </div>
-        `
-        )
-        .join('');
-    }
-
-    // Neue DE-Kinostarts abrufen (Live via TMDB region=DE oder Vorschau-Batch als Fallback)
+    // Neue DE-Kinostarts abrufen (Live via TMDB region=DE über mehrere Seiten & chronologisch)
     async function fetchMoreGermanReleases() {
       if (state.isSyncing) return;
 
-      // Falls ein TMDB-Key vorhanden ist: Echte deutsche Kinostarts ziehen!
       if (state.tmdbKey) {
         state.isSyncing = true;
         const syncBtn = document.getElementById('btnSyncReleases');
         if (syncBtn) syncBtn.classList.add('opacity-60', 'pointer-events-none');
-        showToast('Lade aktuelle deutsche Kinostarts von TMDB…');
+        showToast('Suche kommende deutsche Kinostarts auf TMDB…');
 
         try {
-          const fromDate = getRelativeDateStr(-7);
-          const toDate = getRelativeDateStr(150);
+          const fromDate = getRelativeDateStr(-3);
+          const toDate = getRelativeDateStr(180);
 
-          const discover = await tmdbFetch('/discover/movie', {
-            region: 'DE',
-            with_release_type: '3|2',
-            'release_date.gte': fromDate,
-            'release_date.lte': toDate,
-            sort_by: 'popularity.desc',
-          });
+          const pagePromises = [1, 2, 3].map((page) =>
+            tmdbFetch('/discover/movie', {
+              region: 'DE',
+              with_release_type: '3|2',
+              'release_date.gte': fromDate,
+              'release_date.lte': toDate,
+              sort_by: 'release_date.asc',
+              page,
+            })
+          );
 
-          const candidates = (discover.results || []).slice(0, 12);
-          let addedCount = 0;
+          const pages = await Promise.all(pagePromises);
+          const allMovies = pages.flatMap((p) => p.results || []);
 
-          for (const movie of candidates) {
+          const unknownCandidates = [];
+          const seenIds = new Set();
+
+          for (const movie of allMovies) {
+            if (!movie || !movie.id || seenIds.has(movie.id)) continue;
+            seenIds.add(movie.id);
+
             const title = (movie.title || movie.original_title || '').trim();
             if (!title) continue;
 
-            // Bereits in aktiver Liste, erledigt ODER bereits als "Kein Interesse" ausgeblendet -> überspringen!
             const alreadyKnown = state.releases.some(
               (r) =>
                 r.tmdbId === movie.id ||
                 r.title.toLowerCase() === title.toLowerCase()
             );
-            if (alreadyKnown) continue;
+            if (!alreadyKnown) {
+              unknownCandidates.push(movie);
+            }
+          }
 
-            const deInfo = await fetchGermanTheatricalDate(movie.id, movie.release_date);
+          const batchToInspect = unknownCandidates.slice(0, 25);
+          let addedCount = 0;
+
+          const detailedResults = await Promise.all(
+            batchToInspect.map(async (movie) => {
+              const deInfo = await fetchGermanTheatricalDate(movie.id, movie.release_date);
+              return { movie, deInfo };
+            })
+          );
+
+          for (const { movie, deInfo } of detailedResults) {
+            const title = (movie.title || movie.original_title || '').trim();
+            if (!deInfo.date) continue;
 
             state.releases.push({
               id: `tmdb-${movie.id}`,
@@ -1628,9 +661,9 @@
           if (addedCount > 0) {
             saveState();
             renderApp();
-            showToast(`${addedCount} neue DE-Kinostarts geladen – sortier Uninteressantes direkt aus!`);
+            showToast(`${addedCount} weitere DE-Kinostarts geladen! (Nochmal tippen für weitere)`);
           } else {
-            showToast('Keine neuen DE-Kinostarts gefunden (bereits bekannte/ausgeblendete wurden übersprungen).');
+            showToast('Alle abrufbaren DE-Kinostarts sind bereits in deiner Liste oder ausgeblendet.');
           }
         } catch (err) {
           console.error(err);
@@ -1643,241 +676,1010 @@
       }
 
       // Fallback ohne API-Key: Vorschau-Batch
-      const batch = SIMULATED_FEED_BATCHES[state.feedBatchIndex % SIMULATED_FEED_BATCHES.length];
+      const batch = DEMO_INCOMING_BATCHES[state.feedBatchIndex % DEMO_INCOMING_BATCHES.length];
       state.feedBatchIndex += 1;
 
-      let addedCount = 0;
-      batch.forEach((candidate, idx) => {
-        const exists = state.releases.some(
-          (r) => r.title.toLowerCase() === candidate.title.toLowerCase()
-        );
+      let added = 0;
+      batch.forEach((item, idx) => {
+        const exists = state.releases.some((r) => r.title.toLowerCase() === item.title.toLowerCase());
         if (!exists) {
           state.releases.push({
-            id: `feed-${Date.now()}-${idx}`,
-            title: candidate.title,
-            type: candidate.type,
-            releaseDate: candidate.releaseDate,
-            hype: candidate.hype,
-            note: candidate.note,
+            id: `demo-feed-${Date.now()}-${idx}`,
+            title: item.title,
+            type: item.type,
+            releaseDate: item.releaseDate,
+            hype: item.hype || 'interested',
+            note: item.note || '',
             status: 'active',
-            source: 'feed',
+            source: 'demo',
           });
-          addedCount += 1;
+          added += 1;
         }
       });
 
-      if (addedCount > 0) {
+      if (added > 0) {
         saveState();
         renderApp();
-        showToast(`${addedCount} Vorschau-Releases geladen (für Live-Daten TMDB-Key im Zahnrad hinterlegen).`);
+        showToast(`${added} Vorschau-Termine geladen. Für echte DE-Starts TMDB-Key im Zahnrad hinterlegen.`);
       } else {
-        showToast('Alle Vorschau-Releases sind bereits in deiner Liste.');
+        showToast('Keine neuen Vorschau-Termine im aktuellen Batch.');
       }
     }
 
-    // HTML-Escaping gegen XSS
+    // TMDB API Helfer
+    async function tmdbFetch(path, params = {}) {
+      const url = new URL(`https://api.themoviedb.org/3${path}`);
+      const isBearer = state.tmdbKey.trim().length > 40;
+      if (!isBearer) {
+        url.searchParams.set('api_key', state.tmdbKey.trim());
+      }
+      url.searchParams.set('language', 'de-DE');
+      Object.entries(params).forEach(([k, v]) => {
+        if (v !== undefined && v !== null && v !== '') {
+          url.searchParams.set(k, String(v));
+        }
+      });
+
+      const res = await fetch(url.toString(), {
+        headers: isBearer
+          ? {
+              Authorization: `Bearer ${state.tmdbKey.trim()}`,
+              'Content-Type': 'application/json;charset=utf-8',
+            }
+          : {},
+      });
+      if (!res.ok) {
+        throw new Error(`TMDB HTTP ${res.status}`);
+      }
+      return res.json();
+    }
+
+    async function fetchGermanTheatricalDate(movieId, fallbackDate = '') {
+      try {
+        const data = await tmdbFetch(`/movie/${movieId}/release_dates`);
+        const results = Array.isArray(data.results) ? data.results : [];
+        const deEntry = results.find((r) => r.iso_3166_1 === 'DE');
+        if (deEntry && Array.isArray(deEntry.release_dates)) {
+          const theatrical =
+            deEntry.release_dates.find((d) => d.type === 3) ||
+            deEntry.release_dates.find((d) => d.type === 2) ||
+            deEntry.release_dates[0];
+          if (theatrical && theatrical.release_date) {
+            return {
+              date: theatrical.release_date.slice(0, 10),
+              note: theatrical.note || '',
+              isGermanDate: true,
+            };
+          }
+        }
+      } catch (err) {
+        console.warn('Konnte DE-Release-Dates nicht laden für ID', movieId, err);
+      }
+      return {
+        date: fallbackDate ? fallbackDate.slice(0, 10) : '',
+        note: '',
+        isGermanDate: false,
+      };
+    }
+
+    function updateTmdbStatusUI() {
+      const badge = document.getElementById('tmdbStatusBadge');
+      const input = document.getElementById('inputTmdbApiKey');
+      if (input && input.value !== state.tmdbKey) {
+        input.value = state.tmdbKey;
+      }
+      if (!badge) return;
+      if (state.tmdbKey && state.tmdbKey.trim()) {
+        badge.textContent = 'TMDB Live aktiv';
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30';
+      } else {
+        badge.textContent = 'Vorschau-Modus';
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-gray-400';
+      }
+    }
+
+    function saveTmdbKey(rawKey) {
+      state.tmdbKey = (rawKey || '').trim();
+      try {
+        if (state.tmdbKey) {
+          localStorage.setItem(TMDB_KEY_STORAGE, state.tmdbKey);
+        } else {
+          localStorage.removeItem(TMDB_KEY_STORAGE);
+        }
+      } catch (err) {
+        console.error(err);
+      }
+      updateTmdbStatusUI();
+    }
+
+    // Standard-Hilfsfunktionen für Datum, Escaping, Toasts & Modals
+    function getRelativeDateStr(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function getNextThursdays(count = 4) {
+      const list = [];
+      const d = new Date();
+      const day = d.getDay();
+      const diff = (4 - day + 7) % 7;
+      d.setDate(d.getDate() + diff);
+      for (let i = 0; i < count; i++) {
+        const copy = new Date(d);
+        copy.setDate(d.getDate() + i * 7);
+        const iso = copy.toISOString().slice(0, 10);
+        const label = copy.toLocaleDateString('de-DE', {
+          weekday: 'short',
+          day: '2-digit',
+          month: '2-digit',
+        });
+        list.push({ iso, label });
+      }
+      return list;
+    }
+
+    function formatGermanFullDate(isoDate) {
+      if (!isoDate) return 'Datum offen';
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const date = new Date(y, (m || 1) - 1, d || 1);
+      if (Number.isNaN(date.getTime())) return isoDate;
+      return date.toLocaleDateString('de-DE', {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+      });
+    }
+
+    function formatGermanShortDate(isoDate) {
+      if (!isoDate) return 'Datum offen';
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const date = new Date(y, (m || 1) - 1, d || 1);
+      if (Number.isNaN(date.getTime())) return isoDate;
+      return date.toLocaleDateString('de-DE', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+      });
+    }
+
+    function isThursday(isoDate) {
+      if (!isoDate) return true;
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const date = new Date(y, (m || 1) - 1, d || 1);
+      return date.getDay() === 4;
+    }
+
     function escapeHtml(str) {
-      return String(str)
+      return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+        .replace(/'/g, '&#39;');
     }
 
-    // Event Listener initialisieren
+    function escapeJsAttr(str) {
+      return String(str || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      if (!toast || !toastText) return;
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function openModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.add('hidden');
+    }
+
+    function createInitialDemoData() {
+      const nextThursdays = getNextThursdays(4);
+      return [
+        {
+          id: 'demo-1',
+          title: 'Ink',
+          type: 'cinema',
+          releaseDate: '2027-01-21',
+          hype: 'must-see',
+          note: 'Direkt zum Kinostart im großen Saal schauen',
+          status: 'active',
+          source: 'manual',
+        },
+        {
+          id: 'demo-2',
+          title: 'Heat – Collector’s Edition Mediabook (4K UHD)',
+          type: 'edition',
+          releaseDate: '2027-02-18',
+          hype: 'must-see',
+          note: 'Limitiertes 4K-Mediabook vorbestellen',
+          status: 'active',
+          source: 'manual',
+        },
+        {
+          id: 'demo-3',
+          title: 'Dune: Part Three',
+          type: 'cinema',
+          releaseDate: nextThursdays[2]?.iso || getRelativeDateStr(18),
+          hype: 'must-see',
+          note: 'IMAX-Vorstellung buchen',
+          status: 'active',
+          source: 'demo',
+        },
+      ];
+    }
+
+    const DEMO_INCOMING_BATCHES = [
+      [
+        {
+          title: '28 Years Later: The Bone Temple',
+          type: 'cinema',
+          releaseDate: '2027-01-14',
+          hype: 'interested',
+          note: '',
+        },
+        {
+          title: 'Blade Runner 2049 – Mondo Steelbook',
+          type: 'edition',
+          releaseDate: '2027-02-04',
+          hype: 'must-see',
+          note: '4K Steelbook Re-Release',
+        },
+      ],
+    ];
+
+    // Modals & Formular-Aktionen
+    function renderQuickThursdayButtons() {
+      const container = document.getElementById('quickThursdayButtons');
+      if (!container) return;
+      const thursdays = getNextThursdays(4);
+      container.innerHTML = thursdays
+        .map(
+          (t) => `
+          <button
+            type="button"
+            onclick="selectQuickDate('${t.iso}')"
+            class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-amber-400/20 border border-white/10 hover:border-amber-400/40 text-[11px] font-medium text-gray-300 hover:text-amber-300 transition"
+          >
+            ${escapeHtml(t.label)}
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function selectQuickDate(isoDate) {
+      const dateInput = document.getElementById('entryDate');
+      if (dateInput) dateInput.value = isoDate;
+    }
+
+    function updateEntryFormPills() {
+      document.querySelectorAll('[data-entry-type]').forEach((btn) => {
+        const val = btn.getAttribute('data-entry-type');
+        const active = val === state.formType;
+        btn.className = active
+          ? 'flex-1 py-2.5 px-3 rounded-xl border border-amber-400/50 bg-amber-400/15 text-amber-300 text-xs font-bold transition'
+          : 'flex-1 py-2.5 px-3 rounded-xl border border-white/10 bg-obsidian-850 text-gray-400 hover:text-white text-xs font-semibold transition';
+      });
+
+      document.querySelectorAll('[data-entry-hype]').forEach((btn) => {
+        const val = btn.getAttribute('data-entry-hype');
+        const active = val === state.formHype;
+        btn.className = active
+          ? 'flex-1 py-2 px-2 rounded-xl border border-amber-400/50 bg-amber-400/15 text-amber-300 text-xs font-bold transition'
+          : 'flex-1 py-2 px-2 rounded-xl border border-white/10 bg-obsidian-850 text-gray-400 hover:text-white text-xs font-semibold transition';
+      });
+    }
+
+    function openNewEntryModal() {
+      const modalTitle = document.getElementById('entryModalTitle');
+      const editIdEl = document.getElementById('entryEditId');
+      const tmdbIdEl = document.getElementById('entryTmdbId');
+      const titleEl = document.getElementById('entryTitle');
+      const dateEl = document.getElementById('entryDate');
+      const noteEl = document.getElementById('entryNote');
+      const deleteBtn = document.getElementById('btnDeleteEntry');
+      const resultsBox = document.getElementById('tmdbSearchResults');
+
+      if (modalTitle) modalTitle.textContent = 'Neuen Termin eintragen';
+      if (editIdEl) editIdEl.value = '';
+      if (tmdbIdEl) tmdbIdEl.value = '';
+      if (titleEl) titleEl.value = '';
+      if (dateEl) dateEl.value = getNextThursdays(1)[0]?.iso || getRelativeDateStr(7);
+      if (noteEl) noteEl.value = '';
+      if (deleteBtn) deleteBtn.classList.add('hidden');
+      if (resultsBox) resultsBox.classList.add('hidden');
+
+      state.formType = 'cinema';
+      state.formHype = 'must-see';
+      updateEntryFormPills();
+      renderQuickThursdayButtons();
+      openModal('entryModal');
+    }
+
+    function openEditEntryModal(id) {
+      const entry = state.releases.find((r) => r.id === id);
+      if (!entry) return;
+
+      const modalTitle = document.getElementById('entryModalTitle');
+      const editIdEl = document.getElementById('entryEditId');
+      const tmdbIdEl = document.getElementById('entryTmdbId');
+      const titleEl = document.getElementById('entryTitle');
+      const dateEl = document.getElementById('entryDate');
+      const noteEl = document.getElementById('entryNote');
+      const deleteBtn = document.getElementById('btnDeleteEntry');
+      const resultsBox = document.getElementById('tmdbSearchResults');
+
+      if (modalTitle) modalTitle.textContent = 'Eintrag bearbeiten';
+      if (editIdEl) editIdEl.value = entry.id;
+      if (tmdbIdEl) tmdbIdEl.value = entry.tmdbId ? String(entry.tmdbId) : '';
+      if (titleEl) titleEl.value = entry.title || '';
+      if (dateEl) dateEl.value = entry.releaseDate || '';
+      if (noteEl) noteEl.value = entry.note || '';
+      if (deleteBtn) deleteBtn.classList.remove('hidden');
+      if (resultsBox) resultsBox.classList.add('hidden');
+
+      state.formType = entry.type || 'cinema';
+      state.formHype = entry.hype || 'interested';
+      updateEntryFormPills();
+      renderQuickThursdayButtons();
+      openModal('entryModal');
+    }
+
+    // Listen-Interaktionen
+    function toggleMonthCollapse(monthKey) {
+      state.collapsedMonths[monthKey] = !state.collapsedMonths[monthKey];
+      renderApp();
+    }
+
+    function setAllMonthsCollapsed(collapsed) {
+      const activeItems = state.releases.filter((r) => r.status !== 'dismissed');
+      activeItems.forEach((item) => {
+        const key = (item.releaseDate || 'unbekannt').slice(0, 7);
+        state.collapsedMonths[key] = collapsed;
+      });
+      renderApp();
+    }
+
+    function cycleHype(id) {
+      const item = state.releases.find((r) => r.id === id);
+      if (!item) return;
+      const order = ['must-see', 'interested', 'maybe'];
+      const nextIdx = (order.indexOf(item.hype || 'interested') + 1) % order.length;
+      item.hype = order[nextIdx];
+      saveState();
+      renderApp();
+    }
+
+    function toggleInlineNote(id) {
+      state.inlineNoteEditId = state.inlineNoteEditId === id ? null : id;
+      renderApp();
+      if (state.inlineNoteEditId) {
+        const input = document.getElementById(`inline-note-input-${id}`);
+        if (input) input.focus();
+      }
+    }
+
+    function saveInlineNote(id) {
+      const item = state.releases.find((r) => r.id === id);
+      const input = document.getElementById(`inline-note-input-${id}`);
+      if (!item || !input) return;
+      item.note = input.value.trim();
+      state.inlineNoteEditId = null;
+      saveState();
+      renderApp();
+      showToast('Notiz gespeichert.');
+    }
+
+    function toggleWatched(id) {
+      const item = state.releases.find((r) => r.id === id);
+      if (!item) return;
+      const isWatched = item.status === 'watched';
+      item.status = isWatched ? 'active' : 'watched';
+      saveState();
+      renderApp();
+      if (!isWatched) {
+        showToast(item.type === 'edition' ? 'Als Bestellt / Gekauft markiert!' : 'Als Gesehen / Erledigt markiert!');
+      }
+    }
+
+    function dismissRelease(id) {
+      const item = state.releases.find((r) => r.id === id);
+      if (!item) return;
+      item.status = 'dismissed';
+      saveState();
+      renderApp();
+      showToast(`„${item.title}“ ausgeblendet.`);
+    }
+
+    function restoreRelease(id) {
+      const item = state.releases.find((r) => r.id === id);
+      if (!item) return;
+      item.status = 'active';
+      saveState();
+      renderDismissedModalList();
+      renderApp();
+      showToast(`„${item.title}“ wiederhergestellt.`);
+    }
+
+    function renderDismissedModalList() {
+      const container = document.getElementById('dismissedListContainer');
+      if (!container) return;
+      const dismissed = state.releases.filter((r) => r.status === 'dismissed');
+      if (dismissed.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-gray-400">Aktuell sind keine Filme oder Editionen ausgeblendet.</div>`;
+        return;
+      }
+
+      container.innerHTML = dismissed
+        .map(
+          (item) => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-obsidian-850 border border-white/10">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${escapeHtml(item.title)}</div>
+              <div class="text-[11px] text-gray-400">${formatGermanShortDate(item.releaseDate)} · ${item.type === 'edition' ? 'Steelbook / Edition' : 'Kino DE'}</div>
+            </div>
+            <button
+              type="button"
+              onclick="restoreRelease('${item.id}')"
+              class="px-3 py-1.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/30 text-xs font-bold shrink-0 transition"
+            >
+              Zurückholen
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function getHypeBadgeMeta(hype) {
+      if (hype === 'must-see') {
+        return {
+          label: '🔥 Must-See',
+          classes: 'bg-rose-500/20 text-rose-300 border-rose-400/30',
+        };
+      }
+      if (hype === 'maybe') {
+        return {
+          label: '🤷 Mal schauen',
+          classes: 'bg-white/10 text-gray-400 border-white/10',
+        };
+      }
+      return {
+        label: '👀 Interessant',
+        classes: 'bg-sky-500/15 text-sky-300 border-sky-400/30',
+      };
+    }
+
+    function renderApp() {
+      const timeline = document.getElementById('releaseTimeline');
+      const emptyState = document.getElementById('emptyState');
+      const dismissedBadge = document.getElementById('dismissedCountBadge');
+
+      const dismissedCount = state.releases.filter((r) => r.status === 'dismissed').length;
+      if (dismissedBadge) {
+        dismissedBadge.textContent = String(dismissedCount);
+        dismissedBadge.classList.toggle('hidden', dismissedCount === 0);
+      }
+
+      // Filter-Buttons aktualisieren
+      document.querySelectorAll('[data-filter]').forEach((btn) => {
+        const f = btn.getAttribute('data-filter');
+        const active = f === state.filter;
+        btn.className = active
+          ? 'px-3.5 py-2 rounded-xl bg-amber-400 text-obsidian-950 font-bold text-xs shrink-0 transition'
+          : 'px-3.5 py-2 rounded-xl bg-obsidian-850 hover:bg-white/10 text-gray-300 border border-white/10 font-semibold text-xs shrink-0 transition';
+      });
+
+      const query = state.searchQuery.trim().toLowerCase();
+      const filtered = state.releases
+        .filter((r) => r.status !== 'dismissed')
+        .filter((r) => {
+          if (state.filter === 'watched') return r.status === 'watched';
+          if (r.status === 'watched') return false;
+          if (state.filter === 'must-see') return r.hype === 'must-see';
+          if (state.filter === 'cinema') return r.type === 'cinema';
+          if (state.filter === 'edition') return r.type === 'edition';
+          return true;
+        })
+        .filter((r) => {
+          if (!query) return true;
+          return (
+            (r.title || '').toLowerCase().includes(query) ||
+            (r.note || '').toLowerCase().includes(query)
+          );
+        })
+        .sort((a, b) => (a.releaseDate || '9999-12-31').localeCompare(b.releaseDate || '9999-12-31'));
+
+      if (!timeline) return;
+
+      if (filtered.length === 0) {
+        timeline.innerHTML = '';
+        if (emptyState) emptyState.classList.remove('hidden');
+        return;
+      }
+      if (emptyState) emptyState.classList.add('hidden');
+
+      // Nach Monat gruppieren
+      const monthGroups = new Map();
+      filtered.forEach((item) => {
+        const key = (item.releaseDate || 'unbekannt').slice(0, 7);
+        if (!monthGroups.has(key)) monthGroups.set(key, []);
+        monthGroups.get(key).push(item);
+      });
+
+      let html = `
+        <div class="flex items-center justify-end gap-2 mb-1">
+          <button type="button" onclick="setAllMonthsCollapsed(false)" class="text-[11px] text-gray-400 hover:text-amber-300 px-2 py-1 rounded-lg bg-white/5 transition">Alle aufklappen</button>
+          <button type="button" onclick="setAllMonthsCollapsed(true)" class="text-[11px] text-gray-400 hover:text-amber-300 px-2 py-1 rounded-lg bg-white/5 transition">Alle zuklappen</button>
+        </div>
+      `;
+
+      monthGroups.forEach((items, monthKey) => {
+        const isCollapsed = Boolean(state.collapsedMonths[monthKey]);
+        let monthTitle = 'Termin offen';
+        if (monthKey !== 'unbekannt' && monthKey.includes('-')) {
+          const [y, m] = monthKey.split('-').map(Number);
+          const dateObj = new Date(y, (m || 1) - 1, 1);
+          monthTitle = dateObj.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+        }
+
+        html += `
+          <section class="space-y-2">
+            <button
+              type="button"
+              onclick="toggleMonthCollapse('${monthKey}')"
+              class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-obsidian-900/90 border border-white/10 hover:border-amber-400/30 transition text-left"
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">${escapeHtml(monthTitle)}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-gray-300">${items.length}</span>
+              </div>
+              <span class="text-xs text-gray-400 font-semibold">${isCollapsed ? '▼ Aufklappen' : '▲ Zuklappen'}</span>
+            </button>
+        `;
+
+        if (!isCollapsed) {
+          html += `<div class="flex flex-col gap-2">`;
+          items.forEach((item) => {
+            const hypeMeta = getHypeBadgeMeta(item.hype);
+            const isEdition = item.type === 'edition';
+            const isDone = item.status === 'watched';
+            const thursdayCheck = isThursday(item.releaseDate);
+            const isEditingNote = state.inlineNoteEditId === item.id;
+
+            html += `
+              <article class="w-full rounded-2xl bg-obsidian-850 border ${isDone ? 'border-emerald-500/30 opacity-75' : 'border-white/10 hover:border-white/20'} px-3.5 py-2.5 transition">
+                <div class="flex items-center justify-between gap-2.5">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-gray-400 mb-0.5">
+                      <span class="font-semibold text-gray-300">${escapeHtml(formatGermanFullDate(item.releaseDate))}</span>
+                      ${!thursdayCheck && item.releaseDate ? `<span class="px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-300 border border-amber-400/25 text-[10px]">Sondertermin</span>` : ''}
+                      <span class="px-1.5 py-0.2 rounded ${isEdition ? 'bg-purple-500/20 text-purple-300 border border-purple-400/30' : 'bg-white/5 text-gray-400'} text-[10px] font-semibold">
+                        ${isEdition ? '💿 Steelbook / Edition' : '🎬 Kino DE'}
+                      </span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <h3
+                        onclick="openEditEntryModal('${item.id}')"
+                        class="text-sm font-bold text-white hover:text-amber-300 cursor-pointer truncate ${isDone ? 'line-through text-gray-400' : ''}"
+                      >
+                        ${escapeHtml(item.title)}
+                      </h3>
+                    </div>
+
+                    ${
+                      item.note
+                        ? `<button type="button" onclick="toggleInlineNote('${item.id}')" class="mt-1 inline-flex items-center gap-1 text-[11px] text-amber-200/90 bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/20 px-2 py-0.5 rounded-lg text-left max-w-full">
+                            <span>📝</span><span class="truncate">${escapeHtml(item.note)}</span>
+                          </button>`
+                        : ''
+                    }
+                  </div>
+
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onclick="cycleHype('${item.id}')"
+                      title="Hype-Level wechseln"
+                      class="px-2 py-1.5 rounded-xl border text-[11px] font-bold transition ${hypeMeta.classes}"
+                    >
+                      ${hypeMeta.label}
+                    </button>
+
+                    <button
+                      type="button"
+                      onclick="toggleInlineNote('${item.id}')"
+                      title="Notiz hinzufügen / bearbeiten"
+                      class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs transition"
+                    >
+                      📝
+                    </button>
+
+                    <button
+                      type="button"
+                      onclick="toggleWatched('${item.id}')"
+                      title="${isEdition ? 'Als Bestellt / Gekauft markieren' : 'Als Gesehen / Erledigt markieren'}"
+                      class="px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition ${
+                        isDone
+                          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
+                          : 'bg-white/5 hover:bg-emerald-500/15 text-gray-300 hover:text-emerald-300 border-white/10'
+                      }"
+                    >
+                      ${isEdition ? (isDone ? '✓ Bestellt / Gekauft' : '✓ Kaufen') : isDone ? '✓ Gesehen' : '✓'}
+                    </button>
+
+                    <button
+                      type="button"
+                      onclick="dismissRelease('${item.id}')"
+                      title="Kein Interesse (Ausblenden)"
+                      class="p-2 rounded-xl bg-white/5 hover:bg-rose-500/20 text-gray-400 hover:text-rose-300 text-xs transition"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                </div>
+
+                ${
+                  isEditingNote
+                    ? `<div class="mt-2 pt-2 border-t border-white/10 flex gap-2">
+                        <input
+                          id="inline-note-input-${item.id}"
+                          type="text"
+                          value="${escapeHtml(item.note || '')}"
+                          placeholder="z. B. Mit Lukas im IMAX schauen…"
+                          class="flex-1 bg-obsidian-900 border border-white/15 focus:border-amber-400 focus:outline-none rounded-xl px-3 py-1.5 text-xs text-white"
+                          onkeydown="if(event.key==='Enter'){event.preventDefault();saveInlineNote('${item.id}');}"
+                        />
+                        <button
+                          type="button"
+                          onclick="saveInlineNote('${item.id}')"
+                          class="px-3 py-1.5 rounded-xl bg-amber-400 text-obsidian-950 font-bold text-xs shrink-0"
+                        >
+                          OK
+                        </button>
+                      </div>`
+                    : ''
+                }
+              </article>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        html += `</section>`;
+      });
+
+      timeline.innerHTML = html;
+    }
+
+    // TMDB Titelsuche im Modal
+    async function searchTmdbForEntry() {
+      const queryInput = document.getElementById('entryTitle');
+      const resultsBox = document.getElementById('tmdbSearchResults');
+      if (!queryInput || !resultsBox) return;
+
+      const q = queryInput.value.trim();
+      if (!q) {
+        showToast('Bitte gib zuerst einen Filmtitel ein.');
+        return;
+      }
+      if (!state.tmdbKey) {
+        showToast('Hinterlege zuerst deinen TMDB API-Key im Zahnrad-Menü.');
+        return;
+      }
+
+      resultsBox.classList.remove('hidden');
+      resultsBox.innerHTML = `<div class="p-3 text-xs text-gray-400">Suche nach „${escapeHtml(q)}“…</div>`;
+
+      try {
+        const data = await tmdbFetch('/search/movie', { query: q, include_adult: false });
+        const items = (data.results || []).slice(0, 5);
+        if (items.length === 0) {
+          resultsBox.innerHTML = `<div class="p-3 text-xs text-gray-400">Keine Treffer gefunden.</div>`;
+          return;
+        }
+
+        const enriched = await Promise.all(
+          items.map(async (m) => {
+            const deInfo = await fetchGermanTheatricalDate(m.id, m.release_date);
+            return {
+              id: m.id,
+              title: m.title || m.original_title || 'Unbekannt',
+              year: (deInfo.date || m.release_date || '').slice(0, 4),
+              date: deInfo.date || '',
+              isGermanDate: deInfo.isGermanDate,
+            };
+          })
+        );
+
+        resultsBox.innerHTML = enriched
+          .map(
+            (item) => `
+            <button
+              type="button"
+              onclick="applyTmdbSearchSelection('${escapeJsAttr(item.title)}', '${item.date}', ${item.id})"
+              class="w-full text-left px-3 py-2.5 hover:bg-white/10 transition flex items-center justify-between gap-2 border-b border-white/5 last:border-none"
+            >
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-white truncate">${escapeHtml(item.title)}</div>
+                <div class="text-[11px] text-gray-400">
+                  ${item.date ? `${item.isGermanDate ? '🇩🇪 DE-Start:' : '🌐 Start:'} ${formatGermanShortDate(item.date)}` : 'Noch kein Startdatum'}
+                </div>
+              </div>
+              <span class="text-[11px] font-bold text-amber-400 shrink-0">Übernehmen</span>
+            </button>
+          `
+          )
+          .join('');
+      } catch (err) {
+        console.error(err);
+        resultsBox.innerHTML = `<div class="p-3 text-xs text-rose-400">Suche fehlgeschlagen – API-Key prüfen.</div>`;
+      }
+    }
+
+    function applyTmdbSearchSelection(title, dateStr, tmdbId) {
+      const titleEl = document.getElementById('entryTitle');
+      const dateEl = document.getElementById('entryDate');
+      const tmdbIdEl = document.getElementById('entryTmdbId');
+      const resultsBox = document.getElementById('tmdbSearchResults');
+      if (titleEl) titleEl.value = title;
+      if (dateEl && dateStr) dateEl.value = dateStr;
+      if (tmdbIdEl) tmdbIdEl.value = String(tmdbId || '');
+      if (resultsBox) resultsBox.classList.add('hidden');
+      showToast(dateStr ? 'Titel & Startdatum übernommen!' : 'Titel übernommen (kein Datum bei TMDB hinterlegt).');
+    }
+
+    // Event-Bindings für Buttons, Filter, Suche & Modals
     function bindEvents() {
-      // Filter-Tabs
-      document.querySelectorAll('.filter-chip').forEach((btn) => {
+      const btnSync = document.getElementById('btnSyncReleases');
+      if (btnSync) {
+        btnSync.addEventListener('click', fetchMoreGermanReleases);
+      }
+
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value || '';
+          renderApp();
+        });
+      }
+
+      document.querySelectorAll('[data-filter]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.filter = btn.dataset.filter;
+          state.filter = btn.getAttribute('data-filter') || 'all';
           renderApp();
         });
       });
 
-      // Suche
-      const searchInput = document.getElementById('searchInput');
-      const clearBtn = document.getElementById('btnClearSearch');
-      searchInput.addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        clearBtn.classList.toggle('hidden', !state.searchQuery);
-        renderFeed();
-      });
+      const btnDismissed = document.getElementById('btnOpenDismissed');
+      if (btnDismissed) {
+        btnDismissed.addEventListener('click', () => {
+          renderDismissedModalList();
+          openModal('dismissedModal');
+        });
+      }
 
-      clearBtn.addEventListener('click', () => {
-        state.searchQuery = '';
-        searchInput.value = '';
-        clearBtn.classList.add('hidden');
-        renderFeed();
-      });
+      const btnOpenSettings = document.getElementById('btnOpenSettings');
+      if (btnOpenSettings) {
+        btnOpenSettings.addEventListener('click', () => {
+          updateTmdbStatusUI();
+          updateCloudSyncUI();
+          openModal('settingsModal');
+        });
+      }
 
-      // Neuer Termin FAB
-      document.getElementById('btnAddRelease').addEventListener('click', openNewEntryModal);
+      const btnSaveTmdbKey = document.getElementById('btnSaveTmdbKey');
+      if (btnSaveTmdbKey) {
+        btnSaveTmdbKey.addEventListener('click', () => {
+          const inputTmdb = document.getElementById('inputTmdbApiKey');
+          const val = inputTmdb ? inputTmdb.value : '';
+          saveTmdbKey(val);
+          pushStateToCloud();
+          showToast(val.trim() ? 'TMDB API-Key gespeichert – DE-Starts sind jetzt live!' : 'TMDB API-Key entfernt.');
+        });
+      }
 
-      // TMDB Titelsuche im Formular
-      document.getElementById('btnLookupTmdbTitle').addEventListener('click', searchTmdbForForm);
-
-      // Formular Typ & Hype Buttons
-      document.querySelectorAll('.type-btn').forEach((btn) => {
-        btn.addEventListener('click', () => setFormType(btn.dataset.typeChoice));
-      });
-      document.querySelectorAll('.hype-btn').forEach((btn) => {
-        btn.addEventListener('click', () => setFormHype(btn.dataset.hypeChoice));
-      });
-
-      // Datum-Änderung -> Wochentag anzeigen
-      document.getElementById('entryDate').addEventListener('change', updateDateWeekdayHint);
-
-      // Formular Absenden
-      document.getElementById('entryForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const id = document.getElementById('entryId').value;
-        const title = document.getElementById('entryTitle').value.trim();
-        const releaseDate = document.getElementById('entryDate').value;
-        const note = document.getElementById('entryNote').value.trim();
-
-        if (!title || !releaseDate) return;
-
-        if (id) {
-          const existing = state.releases.find((r) => r.id === id);
-          if (existing) {
-            existing.title = title;
-            existing.type = state.formType;
-            existing.releaseDate = releaseDate;
-            existing.hype = state.formHype;
-            existing.note = note;
-          }
-          showToast(`„${title}“ aktualisiert.`);
-        } else {
-          state.releases.push({
-            id: `rel-${Date.now()}`,
-            title,
-            type: state.formType,
-            releaseDate,
-            hype: state.formHype,
-            note,
-            status: 'active',
-            source: 'manual',
-          });
-          showToast(`„${title}“ zum Radar hinzugefügt.`);
-        }
-
-        saveState();
-        renderApp();
-        closeModal('entryModal');
-      });
-
-      // Endgültig löschen im Bearbeiten-Dialog
-      document.getElementById('btnDeleteEntry').addEventListener('click', () => {
-        const id = document.getElementById('entryId').value;
-        if (!id) return;
-        const target = state.releases.find((r) => r.id === id);
-        state.releases = state.releases.filter((r) => r.id !== id);
-        saveState();
-        renderApp();
-        closeModal('entryModal');
-        if (target) {
-          showToast(`„${target.title}“ komplett gelöscht.`);
-        }
-      });
-
-      // Ausgeblendete Filme Modal öffnen (Header & Footer)
-      const openDismissedHandler = () => {
-        renderDismissedModalList();
-        openModal('dismissedModal');
-      };
-      document.getElementById('btnOpenDismissed').addEventListener('click', openDismissedHandler);
-      document.getElementById('btnHeaderDismissed').addEventListener('click', openDismissedHandler);
-
-      // Papierkorb komplett leeren
-      document.getElementById('btnClearAllDismissed').addEventListener('click', () => {
-        state.releases = state.releases.filter((r) => r.status !== 'dismissed');
-        saveState();
-        renderApp();
-        renderDismissedModalList();
-        showToast('Ausgeblendete Einträge endgültig entfernt.');
-      });
-
-      // Neue DE-Starts abrufen (Vorschau-Batch)
-      document.getElementById('btnSyncReleases').addEventListener('click', fetchMoreGermanReleases);
-
-      // Einstellungen / Backup öffnen
-      document.getElementById('btnOpenSettings').addEventListener('click', () => {
-        updateTmdbStatusUI();
-        openModal('settingsModal');
-      });
-
-      // TMDB API-Key speichern
-      document.getElementById('btnSaveTmdbKey').addEventListener('click', () => {
-        const val = document.getElementById('inputTmdbApiKey').value;
-        saveTmdbKey(val);
-        showToast(val.trim() ? 'TMDB API-Key gespeichert – DE-Starts sind jetzt live!' : 'TMDB API-Key entfernt.');
-      });
-
-      // JSON Export
-      document.getElementById('btnExportJson').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state.releases, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `kinoradar-de-backup-${toISODate(new Date())}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Backup-Datei heruntergeladen.');
-      });
-
-      // JSON Import
-      document.getElementById('inputImportJson').addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
+      const btnSaveSyncCode = document.getElementById('btnSaveSyncCode');
+      if (btnSaveSyncCode) {
+        btnSaveSyncCode.addEventListener('click', () => {
+          const inputSync = document.getElementById('inputSyncRoomCode');
+          const raw = inputSync ? inputSync.value : '';
+          const normalized = normalizeSyncCode(raw);
+          state.syncCode = normalized;
           try {
-            const imported = JSON.parse(ev.target.result);
-            if (!Array.isArray(imported)) throw new Error('Ungültiges Format');
-            state.releases = imported;
-            saveState();
-            renderApp();
-            closeModal('settingsModal');
-            showToast(`${imported.length} Einträge erfolgreich importiert.`);
+            if (normalized) {
+              localStorage.setItem(SYNC_CODE_STORAGE, normalized);
+            } else {
+              localStorage.removeItem(SYNC_CODE_STORAGE);
+            }
           } catch (err) {
-            showToast('Fehler: Ungültige Backup-Datei.');
+            console.error(err);
           }
-        };
-        reader.readAsText(file);
-        e.target.value = '';
+          attachCloudListener();
+          showToast(
+            normalized
+              ? `Verbunden mit Sync-Code „${normalized}“ – gib denselben Code auf deinem Handy/PC ein!`
+              : 'Cloud-Sync deaktiviert.'
+          );
+        });
+      }
+
+      const btnSearchTmdb = document.getElementById('btnSearchTmdbTitle');
+      if (btnSearchTmdb) {
+        btnSearchTmdb.addEventListener('click', searchTmdbForEntry);
+      }
+
+      document.querySelectorAll('[data-entry-type]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.formType = btn.getAttribute('data-entry-type') || 'cinema';
+          updateEntryFormPills();
+        });
       });
 
-      // Demo-Liste wiederherstellen
-      document.getElementById('btnResetDemo').addEventListener('click', () => {
-        state.releases = createInitialDemoData();
-        state.filter = 'all';
-        saveState();
-        renderApp();
-        closeModal('settingsModal');
-        showToast('Demo-Liste wiederhergestellt.');
+      document.querySelectorAll('[data-entry-hype]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.formHype = btn.getAttribute('data-entry-hype') || 'must-see';
+          updateEntryFormPills();
+        });
       });
 
-      // Modal schließen über Buttons oder Klick auf Hintergrund
+      const entryForm = document.getElementById('entryForm');
+      if (entryForm) {
+        entryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('entryEditId').value.trim();
+          const title = document.getElementById('entryTitle').value.trim();
+          const releaseDate = document.getElementById('entryDate').value;
+          const note = document.getElementById('entryNote').value.trim();
+          const tmdbIdRaw = document.getElementById('entryTmdbId')?.value || '';
+
+          if (!title || !releaseDate) {
+            showToast('Bitte Titel und Datum angeben.');
+            return;
+          }
+
+          if (editId) {
+            const existing = state.releases.find((r) => r.id === editId);
+            if (existing) {
+              existing.title = title;
+              existing.type = state.formType;
+              existing.releaseDate = releaseDate;
+              existing.hype = state.formHype;
+              existing.note = note;
+              if (tmdbIdRaw) existing.tmdbId = Number(tmdbIdRaw);
+            }
+            showToast('Eintrag aktualisiert.');
+          } else {
+            state.releases.push({
+              id: `custom-${Date.now()}`,
+              tmdbId: tmdbIdRaw ? Number(tmdbIdRaw) : null,
+              title,
+              type: state.formType,
+              releaseDate,
+              hype: state.formHype,
+              note,
+              status: 'active',
+              source: 'manual',
+            });
+            showToast('Termin hinzugefügt!');
+          }
+
+          saveState();
+          renderApp();
+          closeModal('entryModal');
+        });
+      }
+
+      const btnDelete = document.getElementById('btnDeleteEntry');
+      if (btnDelete) {
+        btnDelete.addEventListener('click', () => {
+          const editId = document.getElementById('entryEditId').value.trim();
+          if (!editId) return;
+          state.releases = state.releases.filter((r) => r.id !== editId);
+          saveState();
+          renderApp();
+          closeModal('entryModal');
+          showToast('Eintrag gelöscht.');
+        });
+      }
+
+      const btnExport = document.getElementById('btnExportJson');
+      if (btnExport) {
+        btnExport.addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state.releases, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `kinoradar-de-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('JSON-Backup heruntergeladen.');
+        });
+      }
+
+      const inputImport = document.getElementById('inputImportJson');
+      if (inputImport) {
+        inputImport.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || '[]'));
+              if (!Array.isArray(parsed)) throw new Error('Ungültiges Format');
+              state.releases = parsed;
+              saveState();
+              renderApp();
+              closeModal('settingsModal');
+              showToast(`${parsed.length} Einträge importiert!`);
+            } catch (err) {
+              console.error(err);
+              showToast('Datei konnte nicht gelesen werden.');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+      }
+
       document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
-      });
-
-      ['entryModal', 'dismissedModal', 'settingsModal'].forEach((modalId) => {
-        const overlay = document.getElementById(modalId);
-        overlay.addEventListener('click', (e) => {
-          if (e.target === overlay) closeModal(modalId);
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-close-modal');
+          if (target) closeModal(target);
         });
       });
     }
 
+    // Globale Funktionen für inline onclick-Handler verfügbar machen
+    window.openNewEntryModal = openNewEntryModal;
+    window.openEditEntryModal = openEditEntryModal;
+    window.toggleMonthCollapse = toggleMonthCollapse;
+    window.setAllMonthsCollapsed = setAllMonthsCollapsed;
+    window.cycleHype = cycleHype;
+    window.toggleInlineNote = toggleInlineNote;
+    window.saveInlineNote = saveInlineNote;
+    window.toggleWatched = toggleWatched;
+    window.dismissRelease = dismissRelease;
+    window.restoreRelease = restoreRelease;
+    window.selectQuickDate = selectQuickDate;
+    window.applyTmdbSearchSelection = applyTmdbSearchSelection;
+
     // Start
-    window.addEventListener('DOMContentLoaded', () => {
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', () => {
+        loadState();
+        updateTmdbStatusUI();
+        updateCloudSyncUI();
+        bindEvents();
+        renderApp();
+        initCloudBackend();
+      });
+    } else {
       loadState();
       updateTmdbStatusUI();
+      updateCloudSyncUI();
       bindEvents();
       renderApp();
-    });
+      initCloudBackend();
+    }
   </script>
 </body>
 </html>
